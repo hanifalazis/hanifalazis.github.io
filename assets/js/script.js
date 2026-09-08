@@ -69,6 +69,7 @@ const navMenu = document.getElementById('nav-menu');
 let menuFocusableElements = null;
 
 function toggleMenu() {
+  if (!hamburger || !navMenu) return;
   const wasExpanded = hamburger.classList.contains('active');
   
   hamburger.classList.toggle('active');
@@ -119,23 +120,25 @@ function toggleMenu() {
 }
 
 function handleEscapeKey(e) {
-  if (e.key === 'Escape' && hamburger.classList.contains('active')) {
+  if (hamburger && e.key === 'Escape' && hamburger.classList.contains('active')) {
     e.preventDefault();
     toggleMenu();
   }
 }
 
-hamburger.addEventListener('click', toggleMenu);
-hamburger.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    toggleMenu();
-  }
-});
+if (hamburger) {
+  hamburger.addEventListener('click', toggleMenu);
+  hamburger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleMenu();
+    }
+  });
+}
 
 // Close menu when user clicks outside the navigation area
 document.addEventListener('click', (e) => {
-  if (hamburger.classList.contains('active') && 
+  if (hamburger && navMenu && hamburger.classList.contains('active') && 
       !navMenu.contains(e.target) && 
       !hamburger.contains(e.target)) {
     toggleMenu();
@@ -152,7 +155,7 @@ if (logoLink) {
     const isRoot = location.pathname === '/' || location.pathname.endsWith('/index.html');
     if (isRoot) {
       e.preventDefault();
-      if (hamburger.classList.contains('active')) {
+      if (hamburger && hamburger.classList.contains('active')) {
         toggleMenu();
       }
       // ensure animations don't jump while scrolling to top
@@ -327,7 +330,7 @@ navLinks.forEach(link => {
             }
             
             // Close mobile menu if open
-            if (hamburger.classList.contains('active')) {
+            if (hamburger && hamburger.classList.contains('active')) {
                 toggleMenu();
             }
             
@@ -935,7 +938,7 @@ AOS.init({
     
     if (langText && flagIcon) {
       langText.textContent = lang.toUpperCase();
-      flagIcon.src = `assets/icons/flag-${lang}.svg`;
+      flagIcon.src = `/assets/icons/flag-${lang}.svg`;
       flagIcon.alt = lang === 'id' ? 'Indonesia' : 'English';
     }
     

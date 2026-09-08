@@ -35,3 +35,10 @@ npm-debug.log*
 # Temporary files
 *.tmp
 *.temp
+
+# Jekyll build outputs & caches (compiled on GitHub Pages server)
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+vendor/

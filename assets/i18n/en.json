@@ -160,5 +160,11 @@
   "privacy.manageCookies.note": "Please note that disabling certain cookies may affect website functionality.",
   "privacy.contact.title": "Contact Us",
   "privacy.contact.text": "If you have questions about this Privacy Policy or want to exercise your privacy rights, please contact:",
-  "privacy.backHome": "← Back to Home Page"
+  "privacy.backHome": "← Back to Home Page",
+  "404.title": "Page Not Found",
+  "404.desc": "Sorry, the page you're looking for cannot be found. It may have been moved, deleted, or the URL you entered is incorrect.",
+  "404.home": "Back to Home",
+  "404.back": "Previous Page",
+  "404.titleTag": "404 - Page Not Found | Muhammad Hanif Al Azis",
+  "404.confirm": "Page not found. Would you like to return to the homepage?"
 }

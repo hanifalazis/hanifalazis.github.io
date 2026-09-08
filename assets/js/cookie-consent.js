@@ -94,12 +94,12 @@
                         <span data-i18n="cookie.description">Situs ini menggunakan cookies untuk meningkatkan pengalaman Anda dan menganalisis traffic website melalui Google Analytics. Data yang dikumpulkan bersifat anonim dan membantu kami memahami bagaimana pengunjung berinteraksi dengan situs kami.</span>
                     </p>
                     <p style="margin-top: 0.5rem; font-size: 1.3rem;">
-                        <a href="/privacy.html" rel="noopener noreferrer" style="color: #4a9eff; text-decoration: underline; font-weight: 500;">
+                        <a href="/privacy.html" rel="noopener noreferrer" style="color: var(--blue-400); text-decoration: underline; font-weight: 500;">
                             <i class="fa-solid fa-shield-halved" style="margin-right: 0.3rem;"></i>
                             <span data-i18n="cookie.privacy">Kebijakan Privasi</span>
                         </a>
                         <span style="margin: 0 0.5rem; color: rgba(255,255,255,0.5);">•</span>
-                        <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer" style="color: #4a9eff; text-decoration: underline;">
+                        <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer" style="color: var(--blue-400); text-decoration: underline;">
                             <span data-i18n="cookie.learnMore">Pelajari lebih lanjut</span>
                             <i class="fa-solid fa-external-link-alt" style="margin-left: 0.3rem; font-size: 1rem;"></i>
                         </a>

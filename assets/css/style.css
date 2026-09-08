@@ -10,10 +10,10 @@
 #education li {
     background: rgba(42, 93, 168, 0.1);
     border-radius: 1rem;
-    border-left: 4px solid #2a5da8;
+    border-left: 4px solid var(--color-primary);
     padding: 0.8rem 1.5rem 0.8rem 2.8rem;
     font-size: 1.6rem;
-    color: #eee;
+    color: var(--color-text-secondary);
     margin-bottom: 1.2rem;
     position: relative;
     display: block;
@@ -33,7 +33,7 @@
     top: 0.9rem;
     width: 1.2em;
     text-align: center;
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 #education li:hover {
     background: rgba(42, 93, 168, 0.2);
@@ -59,10 +59,10 @@
     width: auto;
     height: auto;
     padding: 0.8rem 1.2rem;
-    background: #2a5da8;
-    color: #fff;
-    border-radius: .6rem;
-    z-index: 2000;
+    background: var(--color-primary);
+    color: var(--white);
+    border-radius: var(--radius-sm);
+    z-index: var(--z-modal);
 }
 
 /**
@@ -85,11 +85,11 @@
  * Enhanced outline for keyboard navigation accessibility
  */
 :focus-visible {
-    outline: 3px solid #3f78d1;
+    outline: 3px solid var(--color-primary-hover);
     outline-offset: 3px;
 }
 html[data-theme='light'] :focus-visible {
-    outline-color: #2a5da8;
+    outline-color: var(--color-primary);
 }
 
 /**
@@ -415,11 +415,11 @@ html[data-theme='light'] header.scrolled {
     -webkit-backdrop-filter: blur(28px) saturate(180%);
 }
 
-html[data-theme='light'] nav a { color: #0f172a; }
+html[data-theme='light'] nav a { color: var(--color-text-primary); }
 
 html[data-theme='light'] nav a:hover,
 html[data-theme='light'] nav a.active {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 html[data-theme='light'] .hamburger-line {
@@ -461,12 +461,12 @@ html[data-theme='light'] .hero-desc {
 }
 
 html[data-theme='light'] .typing-label {
-    color: #0f172a;
+    color: var(--color-text-primary);
 }
 
 html[data-theme='light'] .btn.tertiary {
     background: rgba(0, 0, 0, 0.05);
-    color: #0f172a;
+    color: var(--color-text-primary);
     border-color: rgba(0, 0, 0, 0.08);
 }
 
@@ -522,7 +522,7 @@ html[data-theme='light'] .experience-list::before {
 html[data-theme='light'] .skills-grid h3,
 html[data-theme='light'] .project h3,
 html[data-theme='light'] .job h3 {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 html[data-theme='light'] .job:hover h3 {
@@ -538,7 +538,7 @@ html[data-theme='light'] section li::before,
 html[data-theme='light'] .skills-grid li::before,
 html[data-theme='light'] #education li::before,
 html[data-theme='light'] .job-modal__body li::before {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 /* Ensure text inside chips and lists is dark enough in light mode */
@@ -549,7 +549,7 @@ html[data-theme='light'] #education li {
 }
 
 html[data-theme='light'] .job-modal__body li:hover {
-    color: #0f172a;
+    color: var(--color-text-primary);
 }
 
 /* Header and Navigation */
@@ -593,8 +593,8 @@ header.scrolled nav a { margin-left: 2.2rem; }
 
 .logo {
     font-size: var(--fs-logo);
-    color: #2a5da8;
-    font-weight: 900;
+    color: var(--color-primary);
+    font-weight: var(--font-weight-black);
     letter-spacing: 2px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -602,7 +602,7 @@ header.scrolled nav a { margin-left: 2.2rem; }
 
 .logo:hover {
     color: #fff;
-    text-shadow: 0 0 20px #2a5da8;
+    text-shadow: 0 0 20px var(--color-primary);
     transform: scale(1.05);
 }
 
@@ -626,13 +626,13 @@ nav a::after {
     transform: translateX(-50%);
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #2a5da8, transparent);
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
     transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Light theme nav link color */
 html[data-theme='light'] nav a {
-    color: #0f172a;
+    color: var(--color-text-primary);
 }
 
 /* Dark theme underline gradient */
@@ -641,11 +641,21 @@ html[data-theme='dark'] nav a::after {
 }
 
 /* Theme switch container inside nav */
+#nav-minimal {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
 .nav-theme-toggle {
     display: inline-flex;
     align-items: center;
     gap: 0.8rem;
     margin-left: 2rem;
+}
+
+#nav-minimal .nav-theme-toggle {
+    margin-left: 0;
 }
 
 .switch-label {
@@ -657,7 +667,7 @@ html[data-theme='dark'] nav a::after {
     display: inline-flex;
     align-items: center;
 }
-html[data-theme='light'] .switch-label { color: #0f172a; }
+html[data-theme='light'] .switch-label { color: var(--color-text-primary); }
 
 /* Add moon icon globally so it appears on desktop and mobile */
 .switch-label::before {
@@ -1061,7 +1071,7 @@ nav a:hover::after {
 /* Active/current state - full underline + color change */
 nav a.active,
 nav a[aria-current="page"] {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 nav a.active::after,
@@ -1073,7 +1083,7 @@ nav a[aria-current="page"]::after {
 html[data-theme='light'] nav a:hover,
 html[data-theme='light'] nav a.active,
 html[data-theme='light'] nav a[aria-current="page"] {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 /* Dark theme active color - brighter for visibility */
@@ -1173,7 +1183,7 @@ html[data-theme='dark'] nav a[aria-current="page"] {
 
 .lang-option:hover {
     background: rgba(42, 93, 168, 0.2);
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 .lang-option.active {
@@ -1195,7 +1205,7 @@ html[data-theme='dark'] nav a[aria-current="page"] {
 html[data-theme='light'] .lang-current {
     background: rgba(15, 23, 42, 0.1);
     border-color: rgba(15, 23, 42, 0.2);
-    color: #0f172a;
+    color: var(--color-text-primary);
 }
 
 html[data-theme='light'] .lang-current:hover {
@@ -1210,12 +1220,12 @@ html[data-theme='light'] .lang-options {
 }
 
 html[data-theme='light'] .lang-option {
-    color: #0f172a;
+    color: var(--color-text-primary);
 }
 
 html[data-theme='light'] .lang-option:hover {
     background: rgba(42, 93, 168, 0.1);
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 .hamburger-menu {
     display: none;
@@ -1612,7 +1622,7 @@ section + section {
 
 section h2 {
     font-size: 3.5rem;
-    color: #2a5da8;
+    color: var(--color-primary);
     margin-bottom: 3rem;
     font-weight: 800;
     letter-spacing: 2px;
@@ -1643,7 +1653,7 @@ section h2::after {
     transform: translateX(-50%);
     width: 8rem;
     height: 4px;
-    background: linear-gradient(90deg, transparent, #2a5da8, transparent);
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
     border-radius: 2px;
 }
 
@@ -1859,7 +1869,7 @@ html[data-theme='dark'] #skills { background: transparent; }
 
 .skills-grid h3 {
     font-size: 2.2rem;
-    color: #2a5da8;
+    color: var(--color-primary);
     margin-bottom: 2rem;
     font-weight: 700;
     text-align: center;
@@ -1875,12 +1885,12 @@ html[data-theme='dark'] #skills { background: transparent; }
 
 .skills-grid li {
     font-size: 1.6rem;
-    color: #eee;
+    color: var(--color-text-secondary);
     margin-bottom: 1rem;
     padding: 0.8rem 1.5rem 0.8rem 2rem;
     background: rgba(42, 93, 168, 0.1);
     border-radius: 1rem;
-    border-left: 4px solid #2a5da8;
+    border-left: 4px solid var(--color-primary);
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
@@ -1914,7 +1924,7 @@ html[data-theme='dark'] #skills { background: transparent; }
     opacity: 0.9;
 }
 html[data-theme='light'] .skills-grid li.has-icon i {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 /* Simple inline SVG badges */
@@ -2535,7 +2545,7 @@ html[data-theme='light'] .job-detail-btn:focus-visible {
 
 html[data-theme='light'] .job-modal__dialog {
     background: linear-gradient(160deg, rgba(248, 250, 252, 0.98) 0%, rgba(226, 232, 240, 0.95) 100%);
-    color: #0f172a;
+    color: var(--color-text-primary);
     border-color: rgba(37, 99, 235, 0.18);
     box-shadow: 0 28px 65px rgba(15, 23, 42, 0.2);
 }
@@ -2767,12 +2777,12 @@ html[data-theme='light'] .footer-bottom { color: #64748b; }
 }
 
 .footer-link:hover {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 .footer-link i {
     font-size: 1.8rem;
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 .footer-socials {
@@ -2800,7 +2810,7 @@ html[data-theme='light'] .site-footer {
 }
 
 html[data-theme='light'] .footer-content h3 {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 html[data-theme='light'] .footer-content p {
@@ -2812,7 +2822,7 @@ html[data-theme='light'] .footer-link {
 }
 
 html[data-theme='light'] .footer-link:hover {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 html[data-theme='light'] .footer-socials a {
@@ -2820,7 +2830,7 @@ html[data-theme='light'] .footer-socials a {
 }
 
 html[data-theme='light'] .footer-socials a:hover {
-    color: #2a5da8;
+    color: var(--color-primary);
 }
 
 /* Responsive Design */
@@ -2875,7 +2885,7 @@ html[data-theme='light'] .footer-socials a:hover {
         justify-self: flex-end;
     }
     
-    nav {
+    nav#nav-menu {
         position: absolute;
         top: 100%;
         left: 0;
@@ -2916,7 +2926,7 @@ html[data-theme='light'] .footer-socials a:hover {
             overflow 0s 0.4s; /* Delay overflow change when collapsing */
     }
 
-    nav.active {
+    nav#nav-menu.active {
         /* Animation: Visible state */
         max-height: 800px; /* Increased to accommodate dropdown */
         opacity: 1;
@@ -2927,7 +2937,7 @@ html[data-theme='light'] .footer-socials a:hover {
     }
     
     /* Light theme adjustments */
-    html[data-theme='light'] nav {
+    html[data-theme='light'] nav#nav-menu {
         background: rgba(255, 255, 255, 0.95);
         box-shadow: 
             0 8px 32px rgba(0, 0, 0, 0.1),
@@ -3308,7 +3318,7 @@ html[data-theme='light'] .footer-socials a:hover {
     }
 
     html[data-theme='light'] nav a {
-        color: #0f172a;
+        color: var(--color-text-primary);
         border-bottom-color: rgba(15, 23, 42, 0.06);
     }
     
@@ -3821,7 +3831,7 @@ body {
 html[data-theme='light'] .stack-chip {
     background: rgba(15, 23, 42, 0.06);
     border-color: rgba(15,23,42,0.12);
-    color: #0f172a;
+    color: var(--color-text-primary);
     box-shadow: 0 4px 14px rgba(0,0,0,0.06);
 }
 html[data-theme='light'] .stack-chip:hover,
@@ -3840,7 +3850,7 @@ html[data-theme='dark'] .stack-chip:focus-visible {
     border-color: #d6dfef;
     box-shadow: 0 10px 26px rgba(0,0,0,0.35);
     /* Switch text to dark for proper contrast on light hover bg */
-    color: #0f172a;
+    color: var(--color-text-primary);
 }
 
 /* Snow-like particle effect on hover (subtle, performant) */

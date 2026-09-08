@@ -11,33 +11,33 @@
 .portfolio-filters {
     display: flex;
     justify-content: center;
-    gap: 1rem;
-    margin-bottom: 3rem;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
     flex-wrap: wrap;
 }
 
 .filter-btn {
-    padding: 0.8rem 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 25px;
-    color: rgba(255, 255, 255, 0.7);
+    padding: 0.8rem var(--space-md);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
     cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1.4rem;
-    font-weight: 500;
+    transition: all var(--duration-base) var(--ease-standard);
+    font-size: var(--fs-small);
+    font-weight: var(--font-weight-medium);
 }
 
 .filter-btn:hover {
     background: rgba(42, 93, 168, 0.2);
-    border-color: rgba(42, 93, 168, 0.4);
-    color: #4a9eff;
+    border-color: var(--color-border-hover);
+    color: var(--blue-400);
 }
 
 .filter-btn.active {
     background: rgba(42, 93, 168, 0.3);
     border-color: rgba(42, 93, 168, 0.6);
-    color: #4a9eff;
+    color: var(--blue-400);
 }
 
 html[data-theme='dark'] .filter-btn {
@@ -70,7 +70,7 @@ html[data-theme='dark'] .filter-btn.active {
 .portfolio-container {
     position: relative;
     overflow: hidden;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-lg);
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -83,7 +83,7 @@ html[data-theme='dark'] .filter-btn.active {
  */
 .portfolio-carousel {
     display: flex;
-    gap: 2rem;
+    gap: var(--space-lg);
     will-change: transform;
     cursor: grab;
     transition: none;
@@ -127,12 +127,12 @@ html[data-theme='dark'] .filter-btn.active {
  */
 .carousel-card {
     flex: 0 0 auto;
-    width: calc(50% - 1rem);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 1rem;
+    width: calc(50% - var(--space-sm));
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: all var(--duration-base) var(--ease-standard);
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
@@ -141,8 +141,8 @@ html[data-theme='dark'] .filter-btn.active {
 }
 
 .carousel-card:hover {
-    box-shadow: 0 20px 40px rgba(42, 93, 168, 0.2);
-    border-color: rgba(42, 93, 168, 0.4);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-border-hover);
 }
 
 .card-image {
@@ -152,7 +152,7 @@ html[data-theme='dark'] .filter-btn.active {
     height: auto;
     aspect-ratio: 16 / 9; /* default desktop */
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--color-bg-tertiary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -164,7 +164,7 @@ html[data-theme='dark'] .filter-btn.active {
     height: 100%;
     /* Show the whole image (no crop). OK to stretch to fill the frame */
     object-fit: fill;
-    transition: transform 0.4s ease;
+    transition: transform var(--duration-slow) var(--ease-standard);
     cursor: pointer;
 }
 
@@ -188,10 +188,10 @@ html[data-theme='dark'] .filter-btn.active {
     cursor: pointer;
     /* Keep bottom area (title/desc) anchored to bottom */
     justify-content: flex-start;
-    padding: 1rem;
+    padding: var(--space-sm);
     /* Always show overlay so title is on top of image */
     opacity: 1;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--duration-base) var(--ease-standard);
 }
 
 /* Subtle image highlight on hover */
@@ -245,11 +245,11 @@ html[data-theme='dark'] .filter-btn.active {
  */
 .card-category {
     background: rgba(42, 93, 168, 0.9);
-    color: #fff;
+    color: var(--white);
     padding: 0.4rem 0.9rem;
-    border-radius: 15px;
+    border-radius: var(--radius-lg);
     font-size: 1.1rem;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
 }
 
@@ -262,16 +262,16 @@ html[data-theme='dark'] .filter-btn.active {
     height: 40px;
     background: rgba(255, 255, 255, 0.9);
     color: #333;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     display: flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: all var(--duration-base) var(--ease-standard);
 }
 
 .card-link:hover {
-    background: #fff;
+    background: var(--white);
     transform: scale(1.1);
 }
 
@@ -286,9 +286,9 @@ html[data-theme='dark'] .filter-btn.active {
     -webkit-box-orient: vertical;
     overflow: hidden;
     margin: 0;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #fff;
+    font-size: var(--fs-base);
+    font-weight: var(--font-weight-bold);
+    color: var(--white);
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
@@ -297,9 +297,9 @@ html[data-theme='dark'] .filter-btn.active {
  * Truncated text with text-shadow for readability over images
  */
 .overlay-description {
-    font-size: 1.4rem;
+    font-size: var(--fs-small);
     color: rgba(255, 255, 255, 0.95);
-    line-height: 1.6;
+    line-height: var(--line-height-base);
     /* hidden by default, shown on hover/tap */
     display: none;
     line-clamp: 4;
@@ -334,7 +334,7 @@ html[data-theme='light'] .card-overlay {
 
 html[data-theme='light'] .overlay-title,
 html[data-theme='light'] .overlay-description {
-    color: #ffffff;
+    color: var(--white);
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
@@ -344,11 +344,11 @@ html[data-theme='light'] .overlay-description {
 }
 
 .card-title {
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: #fff;
+    font-size: var(--fs-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--white);
     margin-bottom: 0;
-    line-height: 1.3;
+    line-height: var(--line-height-snug);
     display: -webkit-box;
     line-clamp: 2;
     -webkit-line-clamp: 2;
@@ -364,19 +364,19 @@ html[data-theme='light'] .overlay-description {
 .carousel-nav {
     display: flex;
     justify-content: center;
-    gap: 1rem;
-    margin-top: 2rem;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
     align-items: center;
 }
 
 .carousel-dot {
     width: 12px;
     height: 12px;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     background: rgba(255, 255, 255, 0.3);
     border: 2px solid rgba(255, 255, 255, 0.5);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--duration-base) var(--ease-standard);
     padding: 0;
     margin: 0;
 }
@@ -388,8 +388,8 @@ html[data-theme='light'] .overlay-description {
 }
 
 .carousel-dot.active {
-    background: #4a9eff;
-    border-color: #4a9eff;
+    background: var(--blue-400);
+    border-color: var(--blue-400);
     transform: scale(1.3);
 }
 
@@ -400,28 +400,28 @@ html[data-theme='light'] .overlay-description {
 
 /* Legacy Project Styling (for backward compatibility) */
 .project {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 1rem;
-    padding: 2rem;
-    transition: all 0.3s ease;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    transition: all var(--duration-base) var(--ease-standard);
     overflow: hidden;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-lg);
 }
 
 .project:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(42, 93, 168, 0.1);
-    border-color: rgba(42, 93, 168, 0.3);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-hover);
 }
 
 .project-image {
     width: 100%;
     height: 200px;
     overflow: hidden;
-    border-radius: 0.5rem;
-    margin-bottom: 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+    background: var(--color-bg-tertiary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -431,7 +431,7 @@ html[data-theme='light'] .overlay-description {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: transform 0.3s ease;
+    transition: transform var(--duration-base) var(--ease-standard);
 }
 
 .project:hover .project-image img {
@@ -442,54 +442,54 @@ html[data-theme='light'] .overlay-description {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-sm);
     font-size: var(--fs-small);
     opacity: 0.8;
 }
 
 .project-category {
     background: rgba(42, 93, 168, 0.2);
-    color: #4a9eff;
+    color: var(--blue-400);
     padding: 0.3rem 0.8rem;
-    border-radius: 15px;
-    font-weight: 500;
+    border-radius: var(--radius-lg);
+    font-weight: var(--font-weight-medium);
     font-size: 1.2rem;
 }
 
 .project-date {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--color-text-muted);
     font-size: 1.2rem;
 }
 
 .project-content h3 {
-    margin-bottom: 1rem;
-    color: #fff;
-    line-height: 1.3;
-    font-size: 1.8rem;
+    margin-bottom: var(--space-sm);
+    color: var(--white);
+    line-height: var(--line-height-snug);
+    font-size: var(--fs-subtitle);
 }
 
 .project-content p {
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 1.4rem;
+    margin-bottom: var(--space-md);
+    line-height: var(--line-height-base);
+    color: var(--color-text-secondary);
+    font-size: var(--fs-small);
 }
 
 .project-tech {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-md);
 }
 
 .project-tech strong {
-    color: #4a9eff;
-    margin-bottom: 0.5rem;
+    color: var(--blue-400);
+    margin-bottom: var(--space-xs);
     display: block;
-    font-size: 1.4rem;
+    font-size: var(--fs-small);
 }
 
 .tech-tag {
     display: inline-block;
     background: rgba(74, 158, 255, 0.1);
-    color: #4a9eff;
+    color: var(--blue-400);
     padding: 0.2rem 0.6rem;
     border-radius: 12px;
     font-size: 1.1rem;
@@ -499,24 +499,24 @@ html[data-theme='light'] .overlay-description {
 
 .project-links {
     display: flex;
-    gap: 1rem;
+    gap: var(--space-sm);
     flex-wrap: wrap;
 }
 
 .project-links .btn {
-    font-size: 1.4rem;
-    padding: 1rem 1.5rem;
+    font-size: var(--fs-small);
+    padding: var(--space-sm) var(--space-md);
     text-decoration: none;
-    border-radius: 0.5rem;
-    transition: all 0.3s ease;
+    border-radius: var(--radius-sm);
+    transition: all var(--duration-base) var(--ease-standard);
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-xs);
 }
 
 .project-links .btn.secondary {
-    background: rgba(255, 255, 255, 0.05);
-    color: #fff;
+    background: var(--color-bg-tertiary);
+    color: var(--white);
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -527,8 +527,8 @@ html[data-theme='light'] .overlay-description {
 
 /* Light Theme */
 html[data-theme='light'] .project {
-    background: rgba(0, 0, 0, 0.02);
-    border-color: rgba(0, 0, 0, 0.1);
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border);
 }
 
 html[data-theme='light'] .project:hover {
@@ -536,11 +536,11 @@ html[data-theme='light'] .project:hover {
 }
 
 html[data-theme='light'] .project-content h3 {
-    color: #0f172a;
+    color: var(--color-text-primary);
 }
 
 html[data-theme='light'] .project-content p {
-    color: rgba(0, 0, 0, 0.7);
+    color: var(--color-text-muted);
 }
 
 html[data-theme='light'] .project-date {
@@ -548,9 +548,9 @@ html[data-theme='light'] .project-date {
 }
 
 html[data-theme='light'] .project-links .btn.secondary {
-    background: rgba(0, 0, 0, 0.05);
-    color: #0f172a;
-    border-color: rgba(0, 0, 0, 0.1);
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    border-color: var(--color-border);
 }
 
 html[data-theme='light'] .project-links .btn.secondary:hover {
@@ -559,21 +559,21 @@ html[data-theme='light'] .project-links .btn.secondary:hover {
 
 /* Light Theme */
 html[data-theme='light'] .filter-btn {
-    background: rgba(0, 0, 0, 0.05);
-    border-color: rgba(0, 0, 0, 0.1);
-    color: rgba(0, 0, 0, 0.7);
+    background: var(--color-bg-tertiary);
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
 }
 
 html[data-theme='light'] .filter-btn:hover,
 html[data-theme='light'] .filter-btn.active {
     background: rgba(42, 93, 168, 0.1);
-    border-color: rgba(42, 93, 168, 0.3);
-    color: #2a5da8;
+    border-color: var(--color-border-hover);
+    color: var(--color-primary);
 }
 
 html[data-theme='light'] .carousel-card {
-    background: rgba(0, 0, 0, 0.02);
-    border-color: rgba(0, 0, 0, 0.1);
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border);
 }
 
 html[data-theme='light'] .carousel-card:hover {
@@ -581,11 +581,11 @@ html[data-theme='light'] .carousel-card:hover {
 }
 
 html[data-theme='light'] .card-title {
-    color: #0f172a;
+    color: var(--color-text-primary);
 }
 
 html[data-theme='light'] .card-description {
-    color: rgba(0, 0, 0, 0.7);
+    color: var(--color-text-muted);
 }
 
 html[data-theme='light'] .carousel-dot {
@@ -599,8 +599,8 @@ html[data-theme='light'] .carousel-dot:hover {
 }
 
 html[data-theme='light'] .carousel-dot.active {
-    background: #2a5da8;
-    border-color: #2a5da8;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 html[data-theme='light'] .card-image,

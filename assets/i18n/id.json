@@ -160,5 +160,11 @@
   "privacy.manageCookies.note": "Perhatikan bahwa menonaktifkan cookies tertentu mungkin mempengaruhi fungsionalitas situs web.",
   "privacy.contact.title": "Hubungi Kami",
   "privacy.contact.text": "Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini atau ingin menggunakan hak privasi Anda, silakan hubungi:",
-  "privacy.backHome": "← Kembali ke Halaman Utama"
+  "privacy.backHome": "← Kembali ke Halaman Utama",
+  "404.title": "Halaman Tidak Ditemukan",
+  "404.desc": "Maaf, halaman yang Anda cari tidak dapat ditemukan. Mungkin halaman telah dipindahkan, dihapus, atau URL yang Anda masukkan salah.",
+  "404.home": "Kembali ke Beranda",
+  "404.back": "Halaman Sebelumnya",
+  "404.titleTag": "404 - Halaman Tidak Ditemukan | Muhammad Hanif Al Azis",
+  "404.confirm": "Halaman tidak ditemukan. Apakah Anda ingin kembali ke beranda?"
 }
