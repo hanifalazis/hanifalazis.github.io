@@ -14,18 +14,24 @@ Website landing page untuk layanan Business Intelligence oleh Muhammad Hanif Al-
 ## 📁 Struktur File
 
 ```
-landing/
+.
 ├── index.html              # Main HTML file
 ├── assets/
 │   ├── css/
+│   │   ├── tokens.css      # Design tokens
 │   │   └── style.css       # Main stylesheet
 │   ├── js/
 │   │   └── script.js       # JavaScript functionality
 │   └── images/
-│       ├── dashboard-preview.svg    # Hero section dashboard image
-│       ├── contoh-dashboard.svg     # Demo dashboard screenshot
-│       └── profile-hanif.svg       # Profile picture placeholder
-└── README.md               # This file
+│       ├── favicon.ico              # Favicon
+│       ├── profile.jpg              # Profile picture
+│       ├── dashboard-preview.jpg    # Hero dashboard preview
+│       ├── contoh-dashboard.jpg     # Demo dashboard 1
+│       ├── contoh-dashboard-2.jpg   # Demo dashboard 2
+│       ├── dashboard-preview.svg    # SVG placeholder
+│       ├── contoh-dashboard.svg     # SVG demo placeholder
+│       └── profile-hanif.svg        # SVG profile placeholder
+└── README.md               # Documentation
 ```
 
 ## 🎨 Design & Color Scheme
