@@ -12,6 +12,12 @@ class ProjectManager {
         this.autoSlideInterval = null;
         this.autoSlideDelay = 4000;
         this.isUserInteracting = false;
+        this.currentX = 0;
+        this.setWidth = 0;
+        this.singleCount = 0;
+        this.resumeTimer = null;
+        this.snapTimer = null;
+        this.prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         this.translateX = 0;
         this.cardWidth = 0;
         this.isTransitioning = false;
@@ -40,21 +46,10 @@ class ProjectManager {
     }
 
     /**
-     * Attempts to load projects from API endpoint
-     * Falls back to hardcoded project data if API is unavailable
+     * Loads portfolio project data directly (avoids 404 fetch to nonexistent /api/projects.json)
      */
     async loadProjects() {
-        try {
-            const response = await fetch('/api/projects.json');
-            if (response.ok) {
-                this.projects = await response.json();
-            } else {
-                this.loadFallbackProjects();
-            }
-        } catch (error) {
-            console.log('Loading fallback projects...');
-            this.loadFallbackProjects();
-        }
+        this.loadFallbackProjects();
     }
 
     updateI18nLabels(dict) {
@@ -127,7 +122,7 @@ class ProjectManager {
             {
                 id: 3,
                 title: "Dashboard Consumer Complaints CFPB",
-                description: "Dashboard interaktif untuk visualisasi data keluhan konsumen CFPB menggunakan Decap CMS dan Google Looker Studio.",
+                description: "Dashboard interaktif untuk visualisasi data keluhan konsumen CFPB menggunakan Google Looker Studio.",
                 image: "/assets/images/projects/dashboard-cfpb.webp",
                 tech_stack: ["Google Looker Studio"],
                 link: "https://lookerstudio.google.com/s/nRGtBzuZ5eo",
@@ -258,21 +253,22 @@ class ProjectManager {
         // Clear existing content
         portfolioContainer.innerHTML = '';
 
-        // Create infinite carousel by duplicating cards
-        // Duplicate enough times so the animation can loop seamlessly
-        const duplicateCount = 10; // Enough duplicates for smooth infinite scroll
+        this.singleCount = sortedProjects.length;
+        // Minimal clones for seamless infinite scroll without bloating the DOM
+        const duplicateCount = sortedProjects.length <= 1 ? 1 : (sortedProjects.length === 2 ? 3 : 2);
         for (let i = 0; i < duplicateCount; i++) {
             sortedProjects.forEach(project => {
-                const projectElement = this.createCarouselCard(project);
+                const projectElement = this.createCarouselCard(project, i > 0);
                 portfolioContainer.appendChild(projectElement);
             });
         }
 
-        // Reset position and update dot indicators
-    this.currentSlide = 0;
-    // For smooth auto-scroll, remove any manual transform/transition to let CSS animation work
-    portfolioContainer.style.transition = '';
-    portfolioContainer.style.transform = '';
+        // Reset position and update navigation controls
+        this.currentSlide = 0;
+        this.currentX = 0;
+        portfolioContainer.style.transition = '';
+        portfolioContainer.style.transform = 'translate3d(0px, 0, 0)';
+        this.measureSetWidth();
         this.renderDotIndicators(sortedProjects.length);
 
         // Apply current language to newly created nodes
@@ -281,27 +277,56 @@ class ProjectManager {
         }
     }
 
-    createCarouselCard(project) {
+    measureSetWidth() {
+        const carousel = document.querySelector('.portfolio-carousel');
+        if (!carousel || this.singleCount <= 1) {
+            this.setWidth = 0;
+            return;
+        }
+        const cards = carousel.querySelectorAll('.carousel-card');
+        if (cards.length > this.singleCount) {
+            this.setWidth = cards[this.singleCount].offsetLeft - cards[0].offsetLeft;
+        } else {
+            this.setWidth = 0;
+        }
+    }
+
+    wrapX(x) {
+        if (this.setWidth <= 0) return 0;
+        let wrapped = x % this.setWidth;
+        if (wrapped > 0) wrapped -= this.setWidth;
+        return wrapped;
+    }
+
+    createCarouselCard(project, isClone = false) {
         const cardDiv = document.createElement('div');
         cardDiv.className = 'carousel-card';
+        if (isClone) {
+            cardDiv.setAttribute('aria-hidden', 'true');
+        }
 
         // Fallback image if project image not available
-        const imageUrl = project.image || '/assets/images/projects/default-project.jpg';
+        const imageUrl = project.image || '';
 
         const dict = (window.__i18n && window.__i18n.currentDict) ? window.__i18n.currentDict : null;
         const viewPrefix = dict && dict['portfolio.viewPrefix'] ? dict['portfolio.viewPrefix'] : 'View';
+        const techItems = Array.isArray(project.tech_stack) ? project.tech_stack.slice(0, 4) : [];
+        const techHtml = techItems.length
+            ? `<div class="card-tech-list">${techItems.map(tech => `<span class="card-tech-pill">${tech}</span>`).join('')}</div>`
+            : '';
 
         cardDiv.innerHTML = `
             <div class="card-image">
-                <img src="${imageUrl}" alt="${project.title}" loading="lazy" onerror="this.src='/img/main.jpg'">
+                <img src="${imageUrl}" alt="${isClone ? '' : project.title}" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <div class="overlay-top">
                         <div class="card-category" data-i18n="portfolio.category.${project.category_key}">${project.category}</div>
-                        ${project.link ? `<a href="${project.link}" class="card-link" target="_blank" rel="noopener noreferrer" aria-label="${viewPrefix} ${project.title}"><i class="fa-solid fa-external-link"></i></a>` : ''}
+                        ${project.link ? `<a href="${project.link}" class="card-link" target="_blank" rel="noopener noreferrer" aria-label="${viewPrefix} ${project.title}"${isClone ? ' tabindex="-1"' : ''}><i class="fa-solid fa-external-link"></i></a>` : ''}
                     </div>
                     <div class="overlay-bottom">
                         <h3 class="overlay-title" ${project.i18n_key ? `data-i18n="${project.i18n_key}.title"` : ''}>${project.title}</h3>
                         <p class="overlay-description" ${project.i18n_key ? `data-i18n="${project.i18n_key}.d1"` : ''}>${project.description}</p>
+                        ${techHtml}
                     </div>
                 </div>
             </div>
@@ -319,27 +344,38 @@ class ProjectManager {
         if (!carousel) return;
 
         let isDragging = false;
+        let hasDragged = false;
         let startPos = 0;
-        let currentTranslate = 0;
         let prevTranslate = 0;
         let animationID = 0;
 
-        // Get current transform value
-        const getTransformValue = () => {
-            const style = window.getComputedStyle(carousel);
-            const matrix = new DOMMatrix(style.transform);
-            return matrix.m41; // translateX value
-        };
+        // Wire prev/next navigation buttons
+        const prevBtn = document.querySelector('.carousel-prev');
+        const nextBtn = document.querySelector('.carousel-next');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => this.prevSlide());
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => this.nextSlide());
+        }
 
-        // Mouse/Touch event handlers
+        // Mouse/Touch event handlers (track currentX in JS without reading computed styles)
         const touchStart = (e) => {
-            // Get position FIRST before any other operations
-            prevTranslate = getTransformValue();
-            
+            if (e.target.closest('a, button')) return;
+            if (this.snapTimer) {
+                clearTimeout(this.snapTimer);
+                this.snapTimer = null;
+                carousel.style.transition = '';
+            }
+            if (this.resumeTimer) {
+                clearTimeout(this.resumeTimer);
+                this.resumeTimer = null;
+            }
+            prevTranslate = this.currentX;
             isDragging = true;
+            hasDragged = false;
             startPos = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
-            currentTranslate = prevTranslate; // Initialize currentTranslate
-            
+
             carousel.classList.add('dragging');
             this.pauseAutoSlide();
             this.isUserInteracting = true;
@@ -348,36 +384,34 @@ class ProjectManager {
 
         const touchMove = (e) => {
             if (!isDragging) return;
-            
+
             const currentPosition = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
             const diff = currentPosition - startPos;
-            currentTranslate = prevTranslate + diff;
+            if (Math.abs(diff) > 5) {
+                hasDragged = true;
+            }
+            this.currentX = this.wrapX(prevTranslate + diff);
         };
 
         const touchEnd = () => {
             if (!isDragging) return;
-            
+
             isDragging = false;
             cancelAnimationFrame(animationID);
-            
             carousel.classList.remove('dragging');
-            
-            // Keep the current position (already set by animation loop)
-            // No need to set again unless there was actual movement
-            const finalPosition = currentTranslate || prevTranslate;
-            carousel.style.transform = `translateX(${finalPosition}px)`;
-            
-            // Resume auto-slide after delay
-            setTimeout(() => {
+            carousel.style.transform = `translate3d(${this.currentX}px, 0, 0)`;
+
+            if (this.resumeTimer) clearTimeout(this.resumeTimer);
+            this.resumeTimer = setTimeout(() => {
                 this.isUserInteracting = false;
                 this.startAutoSlide();
-            }, 2000);
+            }, 2500);
         };
 
         const animation = () => {
             if (isDragging) {
-                carousel.style.transform = `translateX(${currentTranslate}px)`;
-                requestAnimationFrame(animation);
+                carousel.style.transform = `translate3d(${this.currentX}px, 0, 0)`;
+                animationID = requestAnimationFrame(animation);
             }
         };
 
@@ -403,7 +437,8 @@ class ProjectManager {
         carousel.addEventListener('mouseleave', () => {
             if (!isDragging) {
                 this.isUserInteracting = false;
-                setTimeout(() => {
+                if (this.resumeTimer) clearTimeout(this.resumeTimer);
+                this.resumeTimer = setTimeout(() => {
                     if (!this.isUserInteracting) {
                         this.startAutoSlide();
                     }
@@ -415,21 +450,19 @@ class ProjectManager {
         const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
         if (isCoarsePointer) {
             carousel.addEventListener('click', (e) => {
-                // Ignore if drag happened, or clicking a link/button
-                if (isDragging) return;
+                if (isDragging || hasDragged) return;
                 if (e.target.closest('a, button')) return;
                 const card = e.target.closest('.carousel-card');
                 if (!card) return;
 
                 const wasActive = card.classList.contains('active');
-                // Close others
                 document.querySelectorAll('.carousel-card.active').forEach(c => c.classList.remove('active'));
                 if (!wasActive) {
                     card.classList.add('active');
-                    this.handleUserInteraction(); // pause auto-slide while reading
+                    this.handleUserInteraction();
                 } else {
-                    // resume auto-slide shortly after closing
-                    setTimeout(() => {
+                    if (this.resumeTimer) clearTimeout(this.resumeTimer);
+                    this.resumeTimer = setTimeout(() => {
                         this.isUserInteracting = false;
                         this.startAutoSlide();
                     }, 1500);
@@ -439,7 +472,6 @@ class ProjectManager {
 
         // If mouse leaves the page (desktop), revert to initial state (no active cards)
         window.addEventListener('mouseout', (e) => {
-            // When leaving window, relatedTarget is null
             if (!e.relatedTarget) {
                 document.querySelectorAll('.carousel-card.active').forEach(c => c.classList.remove('active'));
             }
@@ -451,29 +483,63 @@ class ProjectManager {
         });
 
         // Prevent default drag behavior on images
-        carousel.querySelectorAll('img').forEach(img => {
-            img.addEventListener('dragstart', (e) => e.preventDefault());
+        carousel.addEventListener('dragstart', (e) => {
+            if (e.target.tagName === 'IMG') e.preventDefault();
         });
     }
 
+    shiftByStep(direction) {
+        const carousel = document.querySelector('.portfolio-carousel');
+        if (!carousel || this.setWidth <= 0) return;
+        const step = this.getStepPx();
+        if (step <= 0) return;
+
+        this.handleUserInteraction();
+        if (this.snapTimer) clearTimeout(this.snapTimer);
+
+        carousel.style.transition = 'transform 0.35s ease';
+        this.currentX = this.wrapX(this.currentX + direction * step);
+        carousel.style.transform = `translate3d(${this.currentX}px, 0, 0)`;
+
+        this.snapTimer = setTimeout(() => {
+            carousel.style.transition = '';
+            this.snapTimer = null;
+        }, 380);
+    }
+
     nextSlide() {
-        // Smooth scroll tidak menggunakan slide manual
-        // User interaction akan pause animation saja
+        this.shiftByStep(-1);
     }
 
     prevSlide() {
-        // Smooth scroll tidak menggunakan slide manual
-        // User interaction akan pause animation saja
+        this.shiftByStep(1);
     }
 
     goToSlide(index) {
-        // Smooth scroll tidak menggunakan slide manual
-        // User interaction akan pause animation saja
+        const carousel = document.querySelector('.portfolio-carousel');
+        if (!carousel || this.setWidth <= 0) return;
+        const step = this.getStepPx();
+        if (step <= 0) return;
+
+        this.handleUserInteraction();
+        carousel.style.transition = 'transform 0.35s ease';
+        this.currentX = this.wrapX(-index * step);
+        carousel.style.transform = `translate3d(${this.currentX}px, 0, 0)`;
+
+        if (this.snapTimer) clearTimeout(this.snapTimer);
+        this.snapTimer = setTimeout(() => {
+            carousel.style.transition = '';
+            this.snapTimer = null;
+        }, 380);
     }
 
     updateInfiniteCarousel() {
-        // Tidak digunakan untuk smooth scroll
-        // CSS animation menangani pergerakan
+        this.measureSetWidth();
+        this.currentX = this.wrapX(this.currentX);
+        const carousel = document.querySelector('.portfolio-carousel');
+        if (carousel) {
+            carousel.style.transform = `translate3d(${this.currentX}px, 0, 0)`;
+        }
     }
 
     getCurrentProjects() {
@@ -516,59 +582,41 @@ class ProjectManager {
     renderDotIndicators(totalProjects) {
         const navContainer = document.querySelector('.carousel-nav');
         if (!navContainer) return;
-        
-        // Hide dot indicators for smooth continuous scroll
-        navContainer.innerHTML = '';
-        navContainer.style.display = 'none';
+
+        // Show prev/next navigation controls when there is more than one project
+        navContainer.style.display = totalProjects > 1 ? 'flex' : 'none';
     }
 
     updateDotIndicators() {
-        // Tidak digunakan untuk smooth continuous scroll
+        // Not used with continuous scroll + prev/next controls
     }
 
-    // Auto-slide methods - Smooth continuous scrolling with requestAnimationFrame
+    // Auto-slide methods - Smooth continuous scrolling with zero layout thrashing
     startAutoSlide() {
-        // Stop any existing animation first
         this.pauseAutoSlide();
-        
+
+        if (this.prefersReducedMotion || this.setWidth <= 0) return;
+
         const carousel = document.querySelector('.portfolio-carousel');
         if (!carousel) return;
-        
-        // Remove CSS animation class, we'll use JS animation
+
         carousel.classList.remove('auto-scrolling');
-        
-        const speed = 0.5; // pixels per frame (adjust for speed)
-        
+        const speed = 0.5; // pixels per frame
+
         const animate = () => {
-            // Check if we should stop
             if (this.isUserInteracting || !carousel || !this.autoSlideInterval) {
                 return;
             }
-            
-            // Get current position
-            const style = window.getComputedStyle(carousel);
-            const matrix = new DOMMatrix(style.transform);
-            let currentX = matrix.m41;
-            
-            // Move left
-            currentX -= speed;
-            
-            // Calculate reset point (50% of total width for seamless loop)
-            const totalWidth = carousel.scrollWidth;
-            const halfWidth = totalWidth / 2;
-            
-            // Reset to 0 when we reach halfway point
-            if (Math.abs(currentX) >= halfWidth) {
-                currentX = 0;
+
+            this.currentX -= speed;
+            if (this.currentX <= -this.setWidth) {
+                this.currentX += this.setWidth;
             }
-            
-            carousel.style.transform = `translateX(${currentX}px)`;
-            
-            // Continue animation and store the ID
+
+            carousel.style.transform = `translate3d(${this.currentX}px, 0, 0)`;
             this.autoSlideInterval = requestAnimationFrame(animate);
         };
-        
-        // Start the animation
+
         this.autoSlideInterval = requestAnimationFrame(animate);
     }
 
@@ -577,23 +625,22 @@ class ProjectManager {
             cancelAnimationFrame(this.autoSlideInterval);
             this.autoSlideInterval = null;
         }
-        
+
         const carousel = document.querySelector('.portfolio-carousel');
         if (carousel) {
             carousel.classList.remove('auto-scrolling');
-            // Position is already frozen, no need to modify transform
         }
     }
 
     handleUserInteraction() {
         this.isUserInteracting = true;
         this.pauseAutoSlide();
-        
-        // Resume auto-slide after 10 seconds of no interaction
-        setTimeout(() => {
+
+        if (this.resumeTimer) clearTimeout(this.resumeTimer);
+        this.resumeTimer = setTimeout(() => {
             this.isUserInteracting = false;
             this.startAutoSlide();
-        }, 10000);
+        }, 6000);
     }
 
     // Method to add new project (called by CMS)
@@ -612,16 +659,22 @@ class ProjectManager {
     }
 }
 
-// Initialize project manager when DOM is loaded
+// Initialize project manager only on pages that have the portfolio carousel
 document.addEventListener('DOMContentLoaded', () => {
-    window.projectManager = new ProjectManager();
+    if (document.querySelector('.portfolio-carousel')) {
+        window.projectManager = new ProjectManager();
+    }
 });
 
-// Handle window resize
+// Handle window resize (debounced)
+let _pmResizeTimer = null;
 window.addEventListener('resize', () => {
-    if (window.projectManager) {
-        window.projectManager.updateInfiniteCarousel();
-    }
+    clearTimeout(_pmResizeTimer);
+    _pmResizeTimer = setTimeout(() => {
+        if (window.projectManager) {
+            window.projectManager.updateInfiniteCarousel();
+        }
+    }, 150);
 });
 
 // Handle page visibility (pause auto-slide when tab is not active)

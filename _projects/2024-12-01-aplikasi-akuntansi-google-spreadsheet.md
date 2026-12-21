@@ -2,7 +2,7 @@
 layout: project
 title: "Aplikasi Akuntansi berbasis Google Spreadsheet"
 date: 2024-12-01
-image: /assets/images/projects/accounting-app.png
+image: /assets/images/projects/accounting-app.webp
 category: "Data Analysis"
 description: "Aplikasi akuntansi lengkap dengan fitur jurnal kas, penjualan, pembelian, laporan aset, inventory, laba rugi, dan neraca."
 tech_stack: 
