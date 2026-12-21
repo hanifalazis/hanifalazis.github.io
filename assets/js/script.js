@@ -372,6 +372,14 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
                 
                 // Use the same smooth scroll function as nav menu
                 smoothScrollTo(targetId);
+
+                // Move keyboard focus when activating skip link
+                if (link.classList.contains('skip-link') || targetId === 'main-content') {
+                    if (!targetElement.hasAttribute('tabindex')) {
+                        targetElement.setAttribute('tabindex', '-1');
+                    }
+                    targetElement.focus({ preventScroll: true });
+                }
                 
                 // Don't add hash to URL
                 history.replaceState(null, '', location.pathname + location.search);
@@ -523,14 +531,6 @@ window.addEventListener('wheel', onWheel, { passive: true });
 window.addEventListener('touchstart', onTouchStart, { passive: true });
 window.addEventListener('keydown', onKeydown, true);
 
-// Close mobile menu when clicking outside
-document.addEventListener('click', function(e) {
-    if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-    }
-});
-
 // Animate on scroll (AOS)
 // Respect reduced motion for AOS
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -561,11 +561,29 @@ AOS.init({
     const arr = dict && Array.isArray(dict['hero.words']) ? dict['hero.words'] : null;
     if (arr && arr.length) {
       words = arr;
+      if (prefersReducedMotion) {
+        typingElement.textContent = words[1] || words[0];
+        return;
+      }
       wordIndex = 0;
       charIndex = 0;
       isDeleting = false;
       typingElement.textContent = '';
     }
+  }
+
+  // If i18n is ready, use its dict
+  if (window.__i18n && window.__i18n.currentDict) {
+    setWordsFromDict(window.__i18n.currentDict);
+  }
+  // Listen for language changes
+  window.addEventListener('i18n:changed', (e) => {
+    setWordsFromDict(e.detail.dict);
+  });
+
+  if (prefersReducedMotion) {
+    typingElement.textContent = words[1] || words[0];
+    return;
   }
 
   function step(){
@@ -586,15 +604,6 @@ AOS.init({
     }
     timerId = setTimeout(() => { rafId = requestAnimationFrame(step); }, isDeleting ? 55 : 95);
   }
-
-  // If i18n is ready, use its dict
-  if (window.__i18n && window.__i18n.currentDict) {
-    setWordsFromDict(window.__i18n.currentDict);
-  }
-  // Listen for language changes
-  window.addEventListener('i18n:changed', (e) => {
-    setWordsFromDict(e.detail.dict);
-  });
 
   rafId = requestAnimationFrame(step);
 })();
@@ -741,10 +750,11 @@ AOS.init({
       'hero.im': 'Saya ',
       'hero.desc': 'Profesional yang berorientasi detail dengan pengalaman di analisis data, pelaporan keuangan, dan pemasaran digital. Saat ini bekerja sebagai Data Cleansing Engineer dan berfokus pada penyediaan data yang bersih, akurat, serta terstruktur untuk mendukung transformasi digital dan pengambilan keputusan berbasis data.',
       'cta.downloadCv': 'Download CV',
+      'cta.viewCv': 'Lihat CV',
       'cta.linkedin': 'LinkedIn',
       'cta.viewPortfolio': 'Lihat Portofolio',
       'about.title': 'Tentang Saya',
-      'about.p1': 'Saya adalah seorang Data Analyst dengan pengalaman lintas industri, mulai dari makanan & minuman, skincare, hingga properti. Saya terbiasa menangani pengelolaan data skala besar, termasuk akses dan analisis database perusahaan menggunakan DBeaver dan PostgreSQL.',
+      'about.p1': 'Saya adalah seorang Data Analyst bersertifikasi MOS Excel Expert 365 dengan pengalaman lintas industri, mulai dari makanan & minuman, skincare, hingga properti. Saya terbiasa menangani pengelolaan data skala besar, termasuk akses dan analisis database perusahaan menggunakan DBeaver dan PostgreSQL.',
       'about.p2': 'Keahlian utama saya meliputi data cleansing, data analysis, visualisasi data, serta optimalisasi proses bisnis. Saya menguasai Python, SQL (MySQL & PostgreSQL), dan berbagai tools analitik modern seperti Power BI, Tableau, Looker Studio, serta DBeaver untuk eksplorasi dan manajemen database.',
       'about.p3': 'Saya terbiasa bekerja sama dengan tim lintas fungsi untuk menyusun laporan, membuat dashboard, dan memberikan insight yang mendukung keputusan strategis berbasis data.',
       'skills.title': 'Keahlian',
@@ -786,20 +796,22 @@ AOS.init({
   'portfolio.filter.all': 'Semua',
   'portfolio.category.dataAnalysis': 'Analisis Data',
   'portfolio.category.dashboard': 'Dashboard',
-  'portfolio.p1.title': '📊 Aplikasi Akuntansi berbasis Google Spreadsheet',
+  'portfolio.p1.title': 'Aplikasi Akuntansi berbasis Google Spreadsheet',
   'portfolio.p1.d1': 'Fitur: Jurnal Kas, Jurnal Penjualan & Pembelian, Laporan Aset, Inventory, Laba Rugi, Neraca.',
   'portfolio.p1.d2': 'Rumus yang digunakan: INDEX MATCH, SUMIFS, QUERY, UNIQUE, FILTER, CHOOSECOLUMN, dll.',
   'portfolio.p1.cta': '🔗 Lihat Project',
-  'portfolio.p2.title': '🐍 Analisis Data Python – Amazon Best Sellers (Valentine 2024)',
+  'portfolio.p2.title': 'Analisis Data Python – Amazon Best Sellers (Valentine 2024)',
   'portfolio.p2.d1': 'Dataset: “2024 Amazon Best Sellers: Top Valentine Gifts”',
   'portfolio.p2.d2': 'Analisis tren & visualisasi dengan Python (Pandas, Matplotlib).',
   'portfolio.p2.cta': '🔗 Lihat Project',
   'portfolio.p3.title': 'Dashboard Consumer Complaints CFPB',
-  'portfolio.p3.d1': 'Dashboard interaktif untuk visualisasi data keluhan konsumen CFPB menggunakan Decap CMS dan Google Looker Studio.',
+  'portfolio.p3.d1': 'Dashboard interaktif untuk visualisasi data keluhan konsumen CFPB menggunakan Google Looker Studio.',
   'portfolio.p4.title': 'Demographics and Member Distribution Dashboard',
   'portfolio.p4.d1': 'Dashboard interaktif untuk visualisasi demografi dan distribusi anggota menggunakan Google Looker Studio.',
   'portfolio.p5.title': 'Dashboard Analisis Tingkat Pengangguran di Indonesia',
   'portfolio.p5.d1': 'Dashboard interaktif untuk analisis Tingkat Pengangguran Terbuka (TPT) di Indonesia, menampilkan tren waktu, perbandingan wilayah, dan demografi.',
+  'portfolio.p6.title': 'Dashboard Penjualan Properti',
+  'portfolio.p6.d1': 'Dashboard untuk memantau status akad, pemberkasan, booking dan unit yang masih open. Melihat siapa marketing yang paling berkontribusi dan persentase unit yang terjual.',
       'footer.title': 'Tertarik untuk Bekerja Sama?',
       'footer.desc': 'Saya selalu terbuka untuk diskusi, proyek, atau peluang baru. Hubungi saya melalui:',
       'footer.email': 'hanif@hifaliz.com',
@@ -822,10 +834,11 @@ AOS.init({
       'hero.im': "I'm ",
       'hero.desc': 'Detail-oriented professional with experience in data analysis, financial reporting, and digital marketing. Currently working as a Data Cleansing Engineer focused on delivering clean, accurate, and structured data to support digital transformation and data-driven decision making.',
       'cta.downloadCv': 'Download CV',
+      'cta.viewCv': 'View CV',
       'cta.linkedin': 'LinkedIn',
       'cta.viewPortfolio': 'View Portfolio',
       'about.title': 'About Me',
-      'about.p1': 'I am a Data Analyst with cross-industry experience, from F&B and skincare to real estate. I handle large-scale data management, including corporate database access and analysis using DBeaver and PostgreSQL.',
+      'about.p1': 'I am a MOS Excel Expert 365 certified Data Analyst with cross-industry experience, from F&B and skincare to real estate. I handle large-scale data management, including corporate database access and analysis using DBeaver and PostgreSQL.',
       'about.p2': 'My core skills include data cleansing, data analysis, data visualization, and business process optimization. I use Python, SQL (MySQL & PostgreSQL), and modern analytics tools like Power BI, Tableau, Looker Studio, and DBeaver for exploration and database management.',
       'about.p3': 'I often collaborate with cross-functional teams to prepare reports, build dashboards, and deliver insights that support data-driven strategic decisions.',
       'skills.title': 'Skills',
@@ -867,20 +880,22 @@ AOS.init({
   'portfolio.filter.all': 'All',
   'portfolio.category.dataAnalysis': 'Data Analysis',
   'portfolio.category.dashboard': 'Dashboard',
-  'portfolio.p1.title': '📊 Accounting App using Google Spreadsheet',
+  'portfolio.p1.title': 'Accounting App using Google Spreadsheet',
   'portfolio.p1.d1': 'Features: Cash Journal, Sales & Purchase Journal, Asset Report, Inventory, Profit & Loss, Balance Sheet.',
   'portfolio.p1.d2': 'Functions used: INDEX MATCH, SUMIFS, QUERY, UNIQUE, FILTER, CHOOSECOLUMN, etc.',
   'portfolio.p1.cta': '🔗 View Project',
-  'portfolio.p2.title': '🐍 Python Data Analysis – Amazon Best Sellers (Valentine 2024)',
+  'portfolio.p2.title': 'Python Data Analysis – Amazon Best Sellers (Valentine 2024)',
   'portfolio.p2.d1': 'Dataset: “2024 Amazon Best Sellers: Top Valentine Gifts”',
   'portfolio.p2.d2': 'Trend analysis & visualization with Python (Pandas, Matplotlib).',
   'portfolio.p2.cta': '🔗 View Project',
   'portfolio.p3.title': 'Consumer Complaints CFPB Dashboard',
-  'portfolio.p3.d1': 'Interactive dashboard to visualize CFPB consumer complaints using Decap CMS and Google Looker Studio.',
+  'portfolio.p3.d1': 'Interactive dashboard to visualize CFPB consumer complaints using Google Looker Studio.',
   'portfolio.p4.title': 'Demographics and Member Distribution Dashboard',
   'portfolio.p4.d1': 'Interactive dashboard for visualizing demographics and member distribution using Google Looker Studio.',
   'portfolio.p5.title': 'Indonesia Unemployment Rate Analysis Dashboard',
   'portfolio.p5.d1': 'Interactive dashboard analyzing Indonesia’s Open Unemployment Rate (TPT), showing time trends, regional comparisons, and demographics.',
+  'portfolio.p6.title': 'Property Sales Dashboard',
+  'portfolio.p6.d1': 'Dashboard to monitor contract status, documentation, bookings, and available units. View top-performing marketing contributors and sold unit percentages.',
       'footer.title': 'Interested in Working Together?',
       'footer.desc': "I'm always open to discussions, projects, or new opportunities. Reach me via:",
       'footer.email': 'hanif@hifaliz.com',
@@ -1111,6 +1126,27 @@ AOS.init({
   }
 })();
 
+// Reusable focus-trap helper for accessible modals
+function trapModalFocus(e, container) {
+  if (e.key !== 'Tab' || !container) return;
+  const focusable = Array.from(container.querySelectorAll(
+    'a[href], button:not([disabled]), iframe, input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(el => el.offsetParent !== null);
+  if (focusable.length === 0) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (e.shiftKey) {
+    if (document.activeElement === first || document.activeElement === container) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 // Experience modal: show hidden job details in a reusable dialog
 (function initExperienceModal(){
   function qs(sel, el=document){ return el.querySelector(sel); }
@@ -1150,33 +1186,44 @@ AOS.init({
     if (e.key === 'Escape') {
       e.preventDefault();
       closeModal();
+      return;
     }
+    trapModalFocus(e, dlg);
   }
 
-  // Delegate clicks on detail buttons
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.job-detail-btn');
-    if (!btn) return;
-    const targetId = btn.getAttribute('data-detail-target');
+  function openJobFromElement(job, triggerEl){
+    if (!job) return;
+    const targetId = job.getAttribute('data-detail-id') || (triggerEl && triggerEl.getAttribute('data-detail-target'));
     if (!targetId) return;
-    const job = btn.closest('.job');
-    const hidden = job ? job.querySelector(`#${CSS.escape(targetId)}`) : null;
+    const hidden = job.querySelector(`#${CSS.escape(targetId)}`);
     if (!hidden) return;
 
-    // Title and period
     const title = job.querySelector('h3');
     const period = job.querySelector('.job-period');
     if (title) titleEl.innerHTML = title.innerHTML;
     if (period) periodEl.innerHTML = period.innerHTML;
 
-    // Details body: clone list to preserve i18n spans
     bodyEl.innerHTML = '';
     const list = hidden.querySelector('ul');
     if (list) {
       bodyEl.appendChild(list.cloneNode(true));
     }
 
-    openModal(btn);
+    openModal(triggerEl || job);
+  }
+
+  // Delegate clicks on detail buttons or anywhere inside a .job card
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.job-detail-btn');
+    if (btn) {
+      openJobFromElement(btn.closest('.job'), btn);
+      return;
+    }
+    const job = e.target.closest('.job');
+    if (!job || e.target.closest('a')) return;
+    const selection = window.getSelection && window.getSelection().toString();
+    if (selection && selection.trim().length > 0) return;
+    openJobFromElement(job, job.querySelector('.job-detail-btn'));
   });
 
   // Close actions
@@ -1185,41 +1232,4 @@ AOS.init({
 
   // Make dialog focusable
   if (dlg && !dlg.hasAttribute('tabindex')) dlg.setAttribute('tabindex', '-1');
-})();
-
-// Force CV download (bypass in-browser PDF preview)
-(function forceCvDownload(){
-  const link = document.getElementById('download-cv');
-  if (!link) return;
-  const url = link.getAttribute('href');
-  const filename = link.getAttribute('download') || 'CV.pdf';
-
-  link.addEventListener('click', async (e) => {
-    e.preventDefault();
-    try {
-      const res = await fetch(url, { cache: 'no-cache' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const blob = await res.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = filename;
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(blobUrl);
-      }, 0);
-    } catch (err) {
-      // Fallback: rely on native download attribute
-      const a = document.createElement('a');
-      a.href = url;
-      a.setAttribute('download', filename);
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  });
 })();

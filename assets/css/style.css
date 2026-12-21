@@ -686,7 +686,14 @@ html[data-theme='light'] .switch-label { color: var(--color-text-primary); }
     width: 42px;
     height: 22px;
 }
-.switch input { display: none; }
+.switch input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+}
 .slider {
     position: absolute;
     cursor: pointer;
@@ -1014,7 +1021,7 @@ html[data-theme='light'] .slider { background: rgba(15, 23, 42, 0.1); border-col
 html[data-theme='light'] .slider:before { background: #fff; }
 
 /* Accessibility */
-.switch input:focus + .slider { box-shadow: 0 0 0 4px rgba(63,120,209,0.35); }
+.switch input:focus-visible + .slider { box-shadow: 0 0 0 4px rgba(63,120,209,0.45); }
 
 /* Responsive nav items to prevent wrapping */
 @media (max-width: 1200px) {
@@ -1139,7 +1146,8 @@ html[data-theme='dark'] nav a[aria-current="page"] {
     transition: transform 0.3s ease;
 }
 
-.lang-dropdown[aria-expanded="true"] .lang-current i {
+.lang-dropdown.active .lang-current i,
+.lang-current[aria-expanded="true"] i {
     transform: rotate(180deg);
 }
 
@@ -2274,6 +2282,7 @@ html[data-theme='light'] .roadmap-node__tag {
     display: flex;
     flex-direction: column;
     gap: 1.6rem;
+    cursor: pointer;
 }
 
 /* Timeline Dot */
@@ -2397,9 +2406,11 @@ html[data-theme='light'] .job-detail-btn:focus-visible {
 .job-detail-btn.icon-only::after { content: none; }
 
 .job .job-meta {
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.8rem;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
 .job h3 {
@@ -2884,6 +2895,12 @@ html[data-theme='light'] .footer-socials a:hover {
         grid-column: 3;
         justify-self: flex-end;
     }
+
+    #nav-minimal {
+        grid-column: 3;
+        justify-self: flex-end;
+        gap: 1rem;
+    }
     
     nav#nav-menu {
         position: absolute;
@@ -3069,7 +3086,7 @@ html[data-theme='light'] .footer-socials a:hover {
     }
 
     /* Place theme switch at the bottom of mobile menu - modern design */
-    .nav-theme-toggle {
+    nav#nav-menu .nav-theme-toggle {
         order: 99;
         display: flex;
         justify-content: flex-start;
@@ -3088,7 +3105,7 @@ html[data-theme='light'] .footer-socials a:hover {
         user-select: none;
     }
     
-    .nav-theme-toggle:hover {
+    nav#nav-menu .nav-theme-toggle:hover {
         background: linear-gradient(
             90deg,
             rgba(63, 120, 209, 0.12) 0%,
@@ -3097,7 +3114,7 @@ html[data-theme='light'] .footer-socials a:hover {
         padding-left: 8% !important;
     }
     
-    .nav-theme-toggle .switch-label {
+    nav#nav-menu .nav-theme-toggle .switch-label {
         font-size: 1.7rem;
         font-weight: 500;
         color: inherit;
@@ -3105,11 +3122,11 @@ html[data-theme='light'] .footer-socials a:hover {
     }
     
     /* Light theme for theme toggle */
-    html[data-theme='light'] .nav-theme-toggle {
+    html[data-theme='light'] nav#nav-menu .nav-theme-toggle {
         border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     }
     
-    html[data-theme='light'] .nav-theme-toggle:hover {
+    html[data-theme='light'] nav#nav-menu .nav-theme-toggle:hover {
         background: linear-gradient(
             90deg,
             rgba(42, 93, 168, 0.08) 0%,
@@ -3118,7 +3135,7 @@ html[data-theme='light'] .footer-socials a:hover {
     }
     
     /* Enable dropdown functionality on mobile - modern design */
-    .lang-current {
+    nav#nav-menu .lang-current {
         display: flex;
         align-items: center;
         gap: 0.8rem;
@@ -3144,7 +3161,7 @@ html[data-theme='light'] .footer-socials a:hover {
         -webkit-tap-highlight-color: transparent;
     }
     
-    .lang-current:hover {
+    nav#nav-menu .lang-current:hover {
         background: linear-gradient(
             90deg,
             rgba(63, 120, 209, 0.12) 0%,
@@ -3153,16 +3170,16 @@ html[data-theme='light'] .footer-socials a:hover {
         padding-left: 8% !important;
     }
     
-    .lang-current:active {
+    nav#nav-menu .lang-current:active {
         transform: scale(0.98) !important;
     }
     
     /* Light theme for language dropdown */
-    html[data-theme='light'] .lang-current {
+    html[data-theme='light'] nav#nav-menu .lang-current {
         border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     }
     
-    html[data-theme='light'] .lang-current:hover {
+    html[data-theme='light'] nav#nav-menu .lang-current:hover {
         background: linear-gradient(
             90deg,
             rgba(42, 93, 168, 0.08) 0%,
@@ -3170,7 +3187,7 @@ html[data-theme='light'] .footer-socials a:hover {
         );
     }
     
-    .lang-options {
+    nav#nav-menu .lang-options {
         position: absolute;
         top: 100%;
         left: 6%;
@@ -3203,13 +3220,13 @@ html[data-theme='light'] .footer-socials a:hover {
             transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
-    .lang-dropdown.active .lang-options {
+    nav#nav-menu .lang-dropdown.active .lang-options {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
     }
     
-    .lang-option {
+    nav#nav-menu .lang-option {
         display: flex;
         align-items: center;
         gap: 0.8rem;
@@ -3230,31 +3247,31 @@ html[data-theme='light'] .footer-socials a:hover {
         -webkit-tap-highlight-color: transparent;
     }
     
-    .lang-option:not(:last-child) {
+    nav#nav-menu .lang-option:not(:last-child) {
         border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     
-    .lang-option:hover {
+    nav#nav-menu .lang-option:hover {
         background: rgba(63, 120, 209, 0.15);
         color: #6a9ef6;
     }
     
-    .lang-option:active {
+    nav#nav-menu .lang-option:active {
         transform: scale(0.96);
     }
     
-    .lang-option.active {
+    nav#nav-menu .lang-option.active {
         background: rgba(63, 120, 209, 0.22);
         color: #6a9ef6;
         font-weight: 600;
     }
     
-    .lang-option .flag-icon {
+    nav#nav-menu .lang-option .flag-icon {
         filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
     }
     
     /* Light mode colors for mobile language dropdown */
-    html[data-theme='light'] .lang-options {
+    html[data-theme='light'] nav#nav-menu .lang-options {
         background: rgba(255, 255, 255, 0.98);
         border: 1px solid rgba(42, 93, 168, 0.15);
         box-shadow: 
@@ -3263,22 +3280,22 @@ html[data-theme='light'] .footer-socials a:hover {
             inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
     
-    html[data-theme='light'] .lang-option:not(:last-child) {
+    html[data-theme='light'] nav#nav-menu .lang-option:not(:last-child) {
         border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     }
     
-    html[data-theme='light'] .lang-option:hover {
+    html[data-theme='light'] nav#nav-menu .lang-option:hover {
         background: rgba(42, 93, 168, 0.1);
         color: #2a5da8;
     }
     
-    html[data-theme='light'] .lang-option.active {
+    html[data-theme='light'] nav#nav-menu .lang-option.active {
         background: rgba(42, 93, 168, 0.15);
         color: #2a5da8;
     }
 
     /* Language dropdown for mobile - positioned after theme toggle */
-    .lang-dropdown {
+    nav#nav-menu .lang-dropdown {
         order: 100;
         display: flex;
         justify-content: flex-start; /* Left align */
@@ -3294,7 +3311,7 @@ html[data-theme='light'] .footer-socials a:hover {
         position: relative; /* Enable absolute positioning for dropdown options */
         z-index: 1001; /* Above navigation background */
     }
-    .switch-label { 
+    nav#nav-menu .switch-label { 
         font-size: 1.6rem; /* Same as nav items */
         font-weight: 500; /* Match nav font weight */
         color: inherit; /* Inherit text color */
@@ -3307,12 +3324,12 @@ html[data-theme='light'] .footer-socials a:hover {
 
     /* Icon pseudo-element now defined globally above */
     
-    .lang-option .flag-icon {
+    nav#nav-menu .lang-option .flag-icon {
         width: 20px;
         height: 14px;
     }
     
-    .lang-option span {
+    nav#nav-menu .lang-option span {
         font-weight: 600;
         font-size: 1.4rem;
     }
@@ -3425,7 +3442,15 @@ html[data-theme='light'] .footer-socials a:hover {
         height: 180px;
     }
     
-    .hero-title { line-height: 1.2; margin-bottom: 2.5rem; font-size: clamp(2rem, 1.6rem + 2vw, 2.8rem); letter-spacing: 0.3px; }
+    .hero-title,
+    html[data-theme='light'] .hero-title {
+        line-height: 1.2;
+        margin-bottom: 2.5rem;
+        font-size: clamp(2rem, 1.6rem + 2vw, 2.8rem);
+        letter-spacing: 0.3px;
+        white-space: normal;
+        text-align: center;
+    }
     
     .typing-hero { margin-bottom: 2.5rem; }
     
@@ -3850,7 +3875,7 @@ html[data-theme='dark'] .stack-chip:focus-visible {
     border-color: #d6dfef;
     box-shadow: 0 10px 26px rgba(0,0,0,0.35);
     /* Switch text to dark for proper contrast on light hover bg */
-    color: var(--color-text-primary);
+    color: var(--gray-900);
 }
 
 /* Snow-like particle effect on hover (subtle, performant) */
@@ -3993,4 +4018,101 @@ html, body {
 
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(42, 93, 168, 0.9);
+}
+
+/* Back-to-top floating button (migrated from Tailwind CDN + inline styles) */
+#back-to-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 2.5rem;
+    padding: 1rem;
+    z-index: var(--z-sticky);
+    font-size: 2.4rem;
+    line-height: 1;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--color-primary);
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+    #back-to-top {
+        right: 2rem;
+        padding: 1.25rem;
+        font-size: 2.8rem;
+    }
+}
+
+#back-to-top.btt-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+#back-to-top i {
+    color: var(--color-primary);
+    -webkit-text-stroke: 0.6px var(--color-primary);
+}
+
+#back-to-top:hover {
+    transform: translateY(0) scale(1.08);
+}
+
+#back-to-top:hover,
+#back-to-top:hover i {
+    color: var(--brand-primary-light);
+}
+
+#back-to-top:active {
+    transform: translateY(1px) scale(0.94);
+}
+
+#back-to-top:focus-visible {
+    outline: 3px solid rgba(42, 93, 168, 0.35);
+    outline-offset: 4px;
+    border-radius: var(--radius-full);
+}
+
+html.dark #back-to-top,
+html.dark #back-to-top i {
+    color: var(--brand-primary-light);
+    -webkit-text-stroke-color: var(--brand-primary-light);
+}
+
+html.dark #back-to-top i {
+    text-shadow:
+        0 0 3px rgba(63, 120, 209, 0.55),
+        0 0 8px rgba(63, 120, 209, 0.35);
+    filter: drop-shadow(0 0 1px rgba(63, 120, 209, 0.30));
+}
+
+html.dark #back-to-top:hover i,
+html.dark #back-to-top:focus-visible i {
+    text-shadow:
+        0 0 5px rgba(63, 120, 209, 0.75),
+        0 0 12px rgba(63, 120, 209, 0.50);
+    filter: drop-shadow(0 0 2px rgba(63, 120, 209, 0.45));
+}
+
+@media (pointer: coarse) {
+    #back-to-top {
+        padding: 1.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #back-to-top {
+        transition: none;
+        transform: none;
+    }
+    #back-to-top.btt-visible {
+        transform: none;
+    }
 }

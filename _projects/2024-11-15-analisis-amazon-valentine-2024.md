@@ -2,7 +2,7 @@
 layout: project
 title: "Analisis Data Python – Amazon Best Sellers (Valentine 2024)"
 date: 2024-11-15
-image: /assets/images/projects/amazon-analysis.png
+image: /assets/images/projects/amazon-analysis.webp
 category: "Data Analysis"
 description: "Analisis tren produk terlaris Amazon untuk Valentine 2024 menggunakan Python dengan visualisasi data yang komprehensif."
 tech_stack:

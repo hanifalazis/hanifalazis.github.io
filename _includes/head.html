@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
     
     <!-- Search Engine Optimization metadata -->
-    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description | default: 'Hifaliz — Portofolio Muhammad Hanif Al Azis: Web Developer, Programmer, dan IT Enthusiast. Lihat karya, pengalaman, dan keahlian saya di sini.' }}{% endif %}">
-    <meta name="keywords" content="{{ page.keywords | default: 'Hanif Al Azis, Portofolio, Data Analyst, Web Developer, Programmer, Python, SQL, Power BI, Tableau, Looker Studio, Statistika, hifaliz.com' }}">
+    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}Hifaliz — Portofolio Muhammad Hanif Al Azis: Data Cleansing Engineer & Data Analyst bersertifikasi MOS Excel Expert 365. Lihat karya, pengalaman, dan keahlian saya di sini.{% endif %}">
+    <meta name="keywords" content="{{ page.keywords | default: 'Hanif Al Azis, Muhammad Hanif Al Azis, Data Cleansing Engineer, Data Analyst, Business Intelligence, MOS Excel Expert, Python, SQL, PostgreSQL, DBeaver, Power BI, Tableau, Looker Studio, hifaliz.com' }}">
     <meta name="author" content="Muhammad Hanif Al Azis">
     <link rel="canonical" href="{{ site.url | default: 'https://hifaliz.com' }}{{ page.url }}" />
     <meta name="application-name" content="Hifaliz">
@@ -19,11 +19,11 @@
     <!-- Preconnect to Google Fonts CDN for optimized font loading performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Social media sharing metadata (Open Graph protocol) -->
     <meta property="og:title" content="{% if page.title %}{{ page.title }} | Hifaliz{% else %}Hifaliz | Portofolio Muhammad Hanif Al Azis{% endif %}" />
-    <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description | default: 'Hifaliz — Web Developer, Programmer, dan IT Enthusiast. Lihat karya, pengalaman, dan keahlian saya di sini.' }}{% endif %}" />
+    <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}Hifaliz — Portofolio Muhammad Hanif Al Azis: Data Cleansing Engineer & Data Analyst bersertifikasi MOS Excel Expert 365.{% endif %}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ site.url | default: 'https://hifaliz.com' }}{{ page.url }}" />
     <meta property="og:image" content="{{ site.url | default: 'https://hifaliz.com' }}/assets/images/profile.webp" />
@@ -32,113 +32,17 @@
     <!-- Twitter Card metadata for enhanced social media preview -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{% if page.title %}{{ page.title }} | Hifaliz{% else %}Hifaliz | Portofolio Muhammad Hanif Al Azis{% endif %}" />
-    <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description | default: 'Hifaliz — Web Developer, Programmer, dan IT Enthusiast. Lihat karya, pengalaman, dan keahlian saya di sini.' }}{% endif %}" />
+    <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}Hifaliz — Portofolio Muhammad Hanif Al Azis: Data Cleansing Engineer & Data Analyst bersertifikasi MOS Excel Expert 365.{% endif %}" />
     <meta name="twitter:image" content="{{ site.url | default: 'https://hifaliz.com' }}/assets/images/profile.webp" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
     <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/style.css?v=2025">
-    <link rel="stylesheet" href="/assets/css/projects.css?v=2025">
-    <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2025">
-    
-    <!-- Tailwind CSS configuration object initialized before CDN script loads -->
-    <script>
-        window.tailwind = window.tailwind || {};
-        tailwind.config = {
-            darkMode: 'class',
-            safelist: [
-                'fixed','right-4','bottom-4','rounded-full','p-3','p-4','md:p-5','shadow-lg','border','border-white/10',
-                'bg-white/80','text-gray-800','hover:scale-105','transition','dark:bg-gray-800/90','dark:text-white','dark:border-white/10',
-                'z-[1100]','text-xl','md:text-2xl','hidden',
-                'bg-primary','text-white','hover:bg-primary-light','border-primary/20','!text-white',
-                'bg-white','text-primary','border-primary/30','dark:bg-gray-900',
-                'right-6','bottom-10','md:right-8','md:bottom-10','text-3xl','md:text-4xl','p-5'
-            ],
-            theme: {
-                extend: {
-                    colors: {
-                        primary: { DEFAULT: '#2a5da8', light: '#3f78d1' }
-                    }
-                }
-            }
-        };
-    </script>
-    
-    <!-- Tailwind CSS CDN for utility-first styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Back-to-top button styling with animations and theme-aware colors -->
-    <style>
-        /* Base styles: hidden state with smooth transitions */
-        #back-to-top {
-            color: #2a5da8 !important;
-            background: transparent !important;
-            border: 0 !important;
-            box-shadow: none !IMPORTANT;
-            
-            /* Hidden state: opacity 0 with slight transform for smooth entrance */
-            opacity: 0;
-            transform: translateY(12px) scale(0.96);
-            pointer-events: none;
-            transition: opacity .28s ease, transform .28s ease;
-            will-change: transform, opacity;
-        }
-        
-        /* Visible state: fully opaque with restored transform */
-        #back-to-top.btt-visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
-        }
-        
-        /* Primary color applied to icon with subtle stroke for visual weight */
-        #back-to-top i {
-            color: #2a5da8 !important;
-            -webkit-text-stroke: 0.6px #2a5da8;
-        }
-        
-        /* Interactive states: hover enlarges, active shrinks for tactile feedback */
-        #back-to-top:hover { transform: translateY(0) scale(1.08); }
-        #back-to-top:hover, #back-to-top:hover i { color: #3f78d1 !important; }
-        #back-to-top:active { transform: translateY(1px) scale(0.94); }
-        
-        /* Keyboard focus indicator with rounded outline */
-        #back-to-top:focus-visible { outline: 3px solid rgba(42,93,168,0.35); outline-offset: 4px; border-radius: 9999px; }
-        
-        /* Dark mode: enhanced visibility with subtle glow effect */
-        html.dark #back-to-top,
-        html.dark #back-to-top i { color: #3f78d1 !important; }
-        
-        /* Subtle luminous glow for dark mode visibility */
-        html.dark #back-to-top i {
-            text-shadow:
-                0 0 3px rgba(63,120,209,0.55),
-                0 0 8px rgba(63,120,209,0.35);
-            filter: drop-shadow(0 0 1px rgba(63,120,209,0.30));
-        }
-        
-        /* Enhanced glow on interactive states for user feedback */
-        html.dark #back-to-top:hover i,
-        html.dark #back-to-top:focus-visible i {
-            text-shadow:
-                0 0 5px rgba(63,120,209,0.75),
-                0 0 12px rgba(63,120,209,0.50);
-            filter: drop-shadow(0 0 2px rgba(63,120,209,0.45));
-        }
-        
-        /* Touch device optimization: increased tap target for mobile usability */
-        @media (pointer: coarse) { #back-to-top { padding: 14px !important; } }
-        
-        /* Accessibility: respects user's motion preferences */
-        @media (prefers-reduced-motion: reduce) {
-            #back-to-top { transition: none; transform: none; }
-            #back-to-top.btt-visible { transform: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2026">
+    <link rel="stylesheet" href="/assets/css/projects.css?v=2026">
     
     <!-- Progressive Web App icons and manifest -->
-    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
     <link rel="icon" href="/assets/icons/favicon-192.png" sizes="192x192" type="image/png">
     <link rel="icon" href="/assets/icons/favicon-512.png" sizes="512x512" type="image/png">
     <link rel="apple-touch-icon" href="/assets/icons/favicon-192.png">
@@ -191,19 +95,5 @@
         "name": "Hifaliz",
         "url": "https://hifaliz.com/"
     }
-    </script>
-
-    <!--
-      Google Analytics (gtag.js) with Consent Mode
-      Analytics storage denied by default per GDPR requirements
-      Full tracking script loads after user consent via cookie-consent.js
-    -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      
-      gtag('consent', 'default', {
-        'analytics_storage': 'denied'
-      });
     </script>
 </head>
