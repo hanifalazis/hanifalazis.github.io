@@ -1,0 +1,54 @@
+---
+const metrics = [
+  {
+    key: '1',
+    defaultVal: '5+',
+    defaultLabel: 'Tahun pengalaman profesional',
+    defaultDesc: 'Berkarier lintas fungsi sejak 2021 di enterprise IT, transportasi nasional, operasional, dan analitik.',
+  },
+  {
+    key: '2',
+    defaultVal: 'HA & DR',
+    defaultLabel: 'Enterprise PostgreSQL / EDB',
+    defaultDesc: 'Operasional database di atas RHEL dengan EFM, PEM, Barman, dan PgBouncer.',
+  },
+  {
+    key: '3',
+    defaultVal: '15+',
+    defaultLabel: 'Tools & platform data',
+    defaultDesc: 'PostgreSQL, EDB, RHEL, EFM, PEM, Barman, PgBouncer, SQL, Python, BI Tools, dan Excel.',
+  },
+  {
+    key: '4',
+    defaultVal: '5',
+    defaultLabel: 'Industri yang dilayani',
+    defaultDesc: 'Enterprise IT, transportasi perkeretaapian, F&B, skincare, serta properti.',
+  },
+];
+---
+
+<section id="metrics" class="reveal py-12 sm:py-16 px-5 sm:px-[7%] max-w-[1200px] mx-auto">
+  <h2 class="section-heading" data-i18n="metrics.title">Ringkasan Angka</h2>
+  <p
+    class="text-center text-base sm:text-[17px] text-slate-600 dark:text-[#cbd5f5] max-w-[62ch] mx-auto mb-9 leading-relaxed"
+    data-i18n="metrics.subtitle"
+  >
+    Beberapa cakupan utama yang merangkum perjalanan profesional saya.
+  </p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+    {metrics.map((m) => (
+      <article class="metric-card">
+        <span class="metric-value" data-i18n={`metrics.${m.key}.value`}>
+          {m.defaultVal}
+        </span>
+        <h3 class="metric-label" data-i18n={`metrics.${m.key}.label`}>
+          {m.defaultLabel}
+        </h3>
+        <p class="metric-desc" data-i18n={`metrics.${m.key}.desc`}>
+          {m.defaultDesc}
+        </p>
+      </article>
+    ))}
+  </div>
+</section>

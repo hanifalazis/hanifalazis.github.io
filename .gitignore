@@ -42,3 +42,7 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 vendor/
+
+# Astro build outputs & cache
+dist/
+.astro/

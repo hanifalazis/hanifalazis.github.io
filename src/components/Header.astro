@@ -1,0 +1,112 @@
+---
+import { SITE } from '../data/profile';
+
+interface Props {
+  minimalHeader?: boolean;
+}
+
+const { minimalHeader = false } = Astro.props;
+---
+
+<header class="site-header" id="site-header">
+  <a href="/" class="site-logo" id="site-logo">
+    {SITE.brand}
+  </a>
+
+  {minimalHeader ? (
+    <nav id="nav-minimal" class="site-nav nav-minimal flex items-center gap-3" aria-label="Pengaturan">
+      <div class="nav-theme-toggle" aria-label="Theme switch container">
+        <label for="theme-toggle-input" class="switch-label" data-i18n="theme.darkMode">Mode Gelap</label>
+        <label class="switch" title="Dark mode">
+          <input
+            type="checkbox"
+            id="theme-toggle-input"
+            class="theme-toggle-input"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+          />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="lang-dropdown" role="group" data-i18n-aria="lang.selector" aria-label="Pemilih bahasa">
+        <button type="button" class="lang-current" id="lang-current" aria-expanded="false" aria-haspopup="true">
+          <img src="/assets/icons/flag-id.svg" alt="Indonesia" class="flag-icon" id="lang-current-flag" />
+          <span class="lang-text" id="lang-current-text">ID</span>
+          <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <div class="lang-options" id="lang-options" role="menu">
+          <button type="button" class="lang-option active" data-lang="id" role="menuitem">
+            <img src="/assets/icons/flag-id.svg" alt="Indonesia" class="flag-icon" />
+            <span>Indonesia</span>
+          </button>
+          <button type="button" class="lang-option" data-lang="en" role="menuitem">
+            <img src="/assets/icons/flag-en.svg" alt="English" class="flag-icon" />
+            <span>English</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  ) : (
+    <>
+      <button
+        class="hamburger-menu"
+        id="hamburger"
+        type="button"
+        data-i18n-aria="nav.toggleMenu"
+        aria-label="Buka/tutup navigasi"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="nav-menu" class="site-nav" aria-label="Navigasi utama">
+        <a href="/#about" class="nav-link" data-i18n="nav.about">Tentang</a>
+        <a href="/#experience" class="nav-link" data-i18n="nav.experience">Pengalaman</a>
+        <a href="/#projects" class="nav-link" data-i18n="nav.projects">Portofolio</a>
+        <a href="/#skills" class="nav-link" data-i18n="nav.skills">Keahlian</a>
+        <a href="/#contact" class="nav-link" data-i18n="nav.contact">Kontak</a>
+
+        <div class="nav-theme-toggle" aria-label="Theme switch container">
+          <label for="theme-toggle-input" class="switch-label" data-i18n="theme.darkMode">Mode Gelap</label>
+          <label class="switch" title="Dark mode">
+            <input
+              type="checkbox"
+              id="theme-toggle-input"
+              class="theme-toggle-input"
+              data-theme-toggle
+              aria-label="Toggle dark mode"
+            />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="lang-dropdown" role="group" data-i18n-aria="lang.selector" aria-label="Pemilih bahasa">
+          <button type="button" class="lang-current" id="lang-current" aria-expanded="false" aria-haspopup="true">
+            <img src="/assets/icons/flag-id.svg" alt="Indonesia" class="flag-icon" id="lang-current-flag" />
+            <span class="lang-text" id="lang-current-text">ID</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-options" id="lang-options" role="menu">
+            <button type="button" class="lang-option active" data-lang="id" role="menuitem">
+              <img src="/assets/icons/flag-id.svg" alt="Indonesia" class="flag-icon" />
+              <span>Indonesia</span>
+            </button>
+            <button type="button" class="lang-option" data-lang="en" role="menuitem">
+              <img src="/assets/icons/flag-en.svg" alt="English" class="flag-icon" />
+              <span>English</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </>
+  )}
+</header>

@@ -1,0 +1,151 @@
+---
+import { CORE_EXPERIENCE, EARLIER_EXPERIENCE } from '../data/profile';
+---
+
+<section id="experience" class="reveal py-14 sm:py-20 px-5 sm:px-[7%] max-w-[1100px] mx-auto scroll-mt-20">
+  <h2 class="section-heading" data-i18n="exp.title">Pengalaman Kerja</h2>
+
+  <!-- Core Engineering Roles Timeline -->
+  <div class="mt-10 relative border-l-2 border-brand/30 dark:border-brand-accent/30 pl-6 sm:pl-9 space-y-8">
+    {CORE_EXPERIENCE.map((item) => (
+      <article class="relative rounded-2xl border border-brand/20 dark:border-blue-400/20 bg-white/95 dark:bg-slate-900/85 p-6 shadow-md hover:border-brand/50 dark:hover:border-brand-accent/50 transition-all">
+        <!-- Timeline node -->
+        <span
+          class="absolute -left-[33px] sm:-left-[45px] top-7 w-4 h-4 rounded-full bg-brand dark:bg-brand-accent ring-4 ring-slate-100 dark:ring-slate-950"
+          aria-hidden="true"
+        ></span>
+
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                <span data-lang-id>{item.role.id}</span>
+                <span data-lang-en class="hidden">{item.role.en}</span>
+              </h3>
+              {item.badge && (
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70">
+                  <span data-lang-id>{item.badge.id}</span>
+                  <span data-lang-en class="hidden">{item.badge.en}</span>
+                </span>
+              )}
+            </div>
+            <p class="text-sm font-semibold text-brand dark:text-brand-accent mt-0.5">
+              {item.company} <span class="text-slate-400 dark:text-slate-500 font-normal">• {item.location}</span>
+            </p>
+            {item.subtitle && (
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 italic">
+                <span data-lang-id>{item.subtitle.id}</span>
+                <span data-lang-en class="hidden">{item.subtitle.en}</span>
+              </p>
+            )}
+          </div>
+
+          <span class="inline-flex shrink-0 items-center self-start px-3 py-1 rounded-lg bg-blue-50/80 dark:bg-slate-800 border border-brand/15 dark:border-slate-700 text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
+            <span data-lang-id>{item.period.id}</span>
+            <span data-lang-en class="hidden">{item.period.en}</span>
+          </span>
+        </div>
+
+        {item.sections && item.sections.length > 0 ? (
+          <div class="mt-5 space-y-4">
+            {item.sections.map((section) => (
+              <div class="rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/45 p-4">
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-2.5">
+                  <span data-lang-id>{section.heading.id}</span>
+                  <span data-lang-en class="hidden">{section.heading.en}</span>
+                </h4>
+                <ul class="space-y-2 text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
+                  {section.bullets.id.map((bullet, idx) => {
+                    const [leadId, ...restId] = bullet.split(': ');
+                    const enBullet = section.bullets.en[idx] ?? bullet;
+                    const [leadEn, ...restEn] = enBullet.split(': ');
+                    return (
+                      <li>
+                        <span data-lang-id>
+                          {restId.length > 0 ? (
+                            <>
+                              <strong class="font-semibold text-slate-800 dark:text-slate-100">{leadId}:</strong>{' '}
+                              {restId.join(': ')}
+                            </>
+                          ) : (
+                            bullet
+                          )}
+                        </span>
+                        <span data-lang-en class="hidden">
+                          {restEn.length > 0 ? (
+                            <>
+                              <strong class="font-semibold text-slate-800 dark:text-slate-100">{leadEn}:</strong>{' '}
+                              {restEn.join(': ')}
+                            </>
+                          ) : (
+                            enBullet
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          item.bullets && (
+            <ul class="mt-4 space-y-2 text-[14.5px] text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
+              {item.bullets.id.map((bullet, idx) => (
+                <li>
+                  <span data-lang-id>{bullet}</span>
+                  <span data-lang-en class="hidden">{item.bullets!.en[idx]}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        )}
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          {item.tags.map((tag) => (
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-blue-50 text-brand border border-brand/15 dark:bg-slate-800 dark:text-blue-300 dark:border-slate-700">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- Collapsible Earlier Roles (2021-2024) -->
+  <details class="mt-10 group rounded-2xl border border-brand/20 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 overflow-hidden shadow-sm">
+    <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer select-none hover:bg-blue-50/50 dark:hover:bg-slate-800/50 transition-colors list-none">
+      <div>
+        <p class="text-sm font-semibold text-slate-900 dark:text-white" data-i18n="exp.earlierToggle">
+          Pengalaman Awal Operasional &amp; Bisnis (2021 – 2024)
+        </p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="exp.earlierHint">
+          4 peran lintas operasional, keuangan, kewirausahaan, dan pemasaran digital sebelum fokus penuh di bidang data &amp; database.
+        </p>
+      </div>
+      <svg class="w-5 h-5 shrink-0 text-slate-400 group-open:rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </summary>
+
+    <div class="px-6 pb-6 pt-3 grid sm:grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800">
+      {EARLIER_EXPERIENCE.map((item) => (
+        <article class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 p-4">
+          <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+            <span data-lang-id>{item.period.id}</span>
+            <span data-lang-en class="hidden">{item.period.en}</span>
+          </p>
+          <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">
+            <span data-lang-id>{item.role.id}</span>
+            <span data-lang-en class="hidden">{item.role.en}</span>
+          </h4>
+          <p class="text-xs font-medium text-brand dark:text-brand-accent">{item.company}</p>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            <span data-lang-id>{item.bullets?.id[0]}</span>
+            <span data-lang-en class="hidden">{item.bullets?.en[0]}</span>
+          </p>
+        </article>
+      ))}
+    </div>
+  </details>
+</section>
