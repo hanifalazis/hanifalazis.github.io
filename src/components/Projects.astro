@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<section id="projects" class="reveal py-14 sm:py-20 px-5 sm:px-[7%] max-w-[1200px] mx-auto scroll-mt-20">
+  <h2 class="section-heading" data-i18n="projects.title">Portofolio &amp; Studi Kasus</h2>
+  <p
+    class="text-center text-sm sm:text-[16px] text-slate-600 dark:text-[#cbd5f5] max-w-[64ch] mx-auto mb-8 leading-relaxed"
+    data-i18n="projects.subtitle"
+  >
+    Studi kasus teknis database &amp; master data (tanpa data rahasia klien) serta proyek analitik &amp; dashboard.
+  </p>
+
+  <!-- Vivid Pill Category Filters -->
+  <div class="flex flex-wrap justify-center gap-2.5 mb-10" role="group" aria-label="Filter proyek">
+    <button
+      type="button"
+      data-filter="all"
+      class="project-filter-btn filter-btn active"
+      data-i18n="projects.filter.all"
+    >
+      Semua
+    </button>
+    <button
+      type="button"
+      data-filter="database-infra"
+      class="project-filter-btn filter-btn"
+      data-i18n="projects.filter.db"
+    >
+      Database &amp; Data Infra
+    </button>
+    <button
+      type="button"
+      data-filter="analytics-bi"
+      class="project-filter-btn filter-btn"
+      data-i18n="projects.filter.bi"
+    >
+      BI &amp; Analytics
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+    {allProjects.map((entry) => (
+      <article
+        data-project-card
+        data-category={entry.data.category}
+        class="group flex flex-col rounded-2xl border border-brand/20 dark:border-blue-400/20 bg-white/95 dark:bg-slate-900/85 overflow-hidden shadow-md hover:-translate-y-1.5 hover:shadow-xl hover:border-brand/50 dark:hover:border-brand-accent/55 transition-all duration-300"
+      >
+        <!-- Card Visual Header -->
+        {entry.data.image ? (
+          <a href={`/projects/${entry.id}`} class="block relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+            <img
+              src={entry.data.image}
+              alt={entry.data.title}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/80 text-white backdrop-blur-sm">
+              <span data-i18n="projects.card.project">Proyek</span>
+            </span>
+          </a>
+        ) : (
+          <a href={`/projects/${entry.id}`} class="block relative aspect-video overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 blueprint-grid p-5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-500/20 text-blue-200 border border-blue-400/30">
+                <span data-i18n="projects.card.caseStudy">Studi Kasus</span>
+              </span>
+              <span class="font-mono text-[11px] text-slate-400">
+                <span data-lang-id>{entry.data.period}</span>
+                <span data-lang-en class="hidden">{entry.data.periodEn ?? entry.data.period}</span>
+              </span>
+            </div>
+
+            {entry.id === 'edb-postgresql-ha-operations' ? (
+              <svg class="w-full h-24 mt-3 text-blue-300" viewBox="0 0 280 86" fill="none" aria-hidden="true">
+                <rect x="8" y="28" width="66" height="30" rx="6" fill="rgba(59,130,246,0.18)" stroke="currentColor" stroke-width="1.3"></rect>
+                <text x="41" y="47" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">PgBouncer</text>
+                <path d="M74 43h22" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3 2"></path>
+                <rect x="96" y="10" width="84" height="30" rx="6" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="1.3"></rect>
+                <text x="138" y="29" text-anchor="middle" fill="#d1fae5" font-size="9" font-family="monospace">EDB Primary</text>
+                <rect x="96" y="48" width="84" height="30" rx="6" fill="rgba(96,165,250,0.15)" stroke="#60a5fa" stroke-width="1.3"></rect>
+                <text x="138" y="67" text-anchor="middle" fill="#dbeafe" font-size="9" font-family="monospace">Standby (EFM)</text>
+                <path d="M138 40v8" stroke="#34d399" stroke-width="1.5"></path>
+                <path d="M180 25h22M180 63h22" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"></path>
+                <rect x="202" y="10" width="70" height="30" rx="6" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" stroke-width="1.2"></rect>
+                <text x="237" y="29" text-anchor="middle" fill="#fef3c7" font-size="9" font-family="monospace">PEM</text>
+                <rect x="202" y="48" width="70" height="30" rx="6" fill="rgba(148,163,184,0.18)" stroke="#94a3b8" stroke-width="1.2"></rect>
+                <text x="237" y="67" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">Barman</text>
+              </svg>
+            ) : (
+              <svg class="w-full h-24 mt-3 text-blue-300" viewBox="0 0 280 86" fill="none" aria-hidden="true">
+                <rect x="6" y="26" width="60" height="34" rx="6" fill="rgba(148,163,184,0.2)" stroke="#94a3b8" stroke-width="1.2"></rect>
+                <text x="36" y="41" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-family="monospace">Assets</text>
+                <text x="36" y="52" text-anchor="middle" fill="#94a3b8" font-size="7.2" font-family="monospace">Nationwide</text>
+                <path d="M66 43h14" stroke="#60a5fa" stroke-width="1.5"></path>
+                <rect x="80" y="26" width="62" height="34" rx="6" fill="rgba(59,130,246,0.2)" stroke="#60a5fa" stroke-width="1.3"></rect>
+                <text x="111" y="41" text-anchor="middle" fill="#dbeafe" font-size="8.5" font-family="monospace">SQL CTE</text>
+                <text x="111" y="52" text-anchor="middle" fill="#93c5fd" font-size="7.5" font-family="monospace">Audit &amp; QA</text>
+                <path d="M142 43h14" stroke="#60a5fa" stroke-width="1.5"></path>
+                <rect x="156" y="26" width="56" height="34" rx="6" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="1.2"></rect>
+                <text x="184" y="47" text-anchor="middle" fill="#fef3c7" font-size="8.5" font-family="monospace">Tier-2 DB</text>
+                <path d="M212 43h14" stroke="#34d399" stroke-width="1.5"></path>
+                <rect x="226" y="26" width="48" height="34" rx="6" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-width="1.3"></rect>
+                <text x="250" y="41" text-anchor="middle" fill="#d1fae5" font-size="8.5" font-family="monospace">Prod</text>
+                <text x="250" y="52" text-anchor="middle" fill="#6ee7b7" font-size="7" font-family="monospace">ROSCHA</text>
+              </svg>
+            )}
+          </a>
+        )}
+
+        <!-- Card Body -->
+        <div class="flex flex-col flex-1 p-5">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono mb-2">
+            <span>
+              {entry.data.category === 'database-infra' ? 'Database & Infra' : 'BI & Analytics'}
+            </span>
+            <span>
+              <span data-lang-id>{entry.data.period}</span>
+              <span data-lang-en class="hidden">{entry.data.periodEn ?? entry.data.period}</span>
+            </span>
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug group-hover:text-brand dark:group-hover:text-brand-accent transition-colors">
+            <a href={`/projects/${entry.id}`} class="hover:underline">
+              <span data-lang-id>{entry.data.title}</span>
+              <span data-lang-en class="hidden">{entry.data.titleEn}</span>
+            </a>
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+            <span data-lang-id>{entry.data.summary}</span>
+            <span data-lang-en class="hidden">{entry.data.summaryEn}</span>
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {entry.data.techStack.slice(0, 4).map((tech) => (
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-blue-50/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-brand/15 dark:border-slate-700">
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div class="mt-auto pt-5 flex items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800/80">
+            <a
+              href={`/projects/${entry.id}`}
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand dark:text-brand-accent hover:underline"
+            >
+              <span data-i18n="projects.card.readMore">Baca Detail</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            {entry.data.externalUrl && (
+              <a
+                href={entry.data.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-brand hover:text-white dark:bg-slate-800 dark:hover:bg-brand-light text-slate-700 dark:text-slate-200 transition-colors"
+              >
+                <span>{entry.data.externalLabel ?? 'Open'}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

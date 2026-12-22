@@ -1,0 +1,68 @@
+---
+import { SKILL_GROUPS } from '../data/profile';
+---
+
+<section id="skills" class="reveal py-14 sm:py-20 px-5 sm:px-[7%] max-w-[1200px] mx-auto scroll-mt-20">
+  <h2 class="section-heading" data-i18n="skills.title">My Tech Stack</h2>
+  <p
+    class="text-center text-sm sm:text-[16px] text-slate-600 dark:text-[#cbd5f5] max-w-[62ch] mx-auto mb-10 leading-relaxed"
+    data-i18n="skills.subtitle"
+  >
+    Teknologi yang saya gunakan dalam operasional database, pengelolaan data relasional, dan analitik.
+  </p>
+
+  <!-- Informative Domain Grouping + Original Handcrafted Snow-Particle .stack-chip Cards -->
+  <div class="space-y-9">
+    {SKILL_GROUPS.map((group) => (
+      <div class="rounded-2xl border border-brand/15 dark:border-blue-400/15 bg-white/75 dark:bg-slate-900/55 p-6 sm:p-7 backdrop-blur-sm">
+        <div class="text-center mb-5 pb-3 border-b border-slate-200/70 dark:border-slate-800">
+          <h3 class="text-base sm:text-lg font-bold text-brand dark:text-blue-200">
+            <span data-lang-id>{group.title.id}</span>
+            <span data-lang-en class="hidden">{group.title.en}</span>
+          </h3>
+          <p class="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-1">
+            <span data-lang-id>{group.subtitle.id}</span>
+            <span data-lang-en class="hidden">{group.subtitle.en}</span>
+          </p>
+        </div>
+
+        <div class="stack-grid" role="list">
+          {group.items.map((skill) => (
+            <div class="stack-chip" role="listitem" tabindex="0">
+              {skill.iconLight && (
+                <img
+                  src={skill.iconLight}
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                  decoding="async"
+                  class={`w-6 h-6 shrink-0 object-contain chip-icon-light ${skill.iconDark ? 'has-dark-variant' : ''}`}
+                  onerror="this.style.display='none'"
+                />
+              )}
+              {skill.iconDark && (
+                <img
+                  src={skill.iconDark}
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-6 h-6 shrink-0 object-contain chip-icon-dark"
+                  onerror="this.style.display='none'"
+                />
+              )}
+              {!skill.iconLight && skill.monogram && (
+                <span class="chip-monogram" aria-hidden="true">
+                  {skill.monogram}
+                </span>
+              )}
+              <span>{skill.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

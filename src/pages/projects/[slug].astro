@@ -1,0 +1,123 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+---
+
+<BaseLayout
+  title={`${data.title} | ${SITE.brand}`}
+  description={data.summary}
+  ogImage={data.image ? `${SITE.url}${data.image}` : undefined}
+  minimalHeader={true}
+>
+  <main id="main-content" class="pt-24 pb-20 sm:pt-28 sm:pb-24">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb Back Link -->
+      <a
+        href="/#projects"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-brand dark:text-brand-accent hover:underline mb-8"
+      >
+        <span aria-hidden="true">←</span>
+        <span data-i18n="detail.back">Kembali ke Proyek</span>
+      </a>
+
+      <!-- Header -->
+      <header class="space-y-4">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded-full font-semibold bg-blue-50 text-brand border border-brand/20 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-800">
+            {data.kind === 'case-study' ? 'Case Study' : 'Project'}
+          </span>
+          <span class="text-slate-500 dark:text-slate-400">
+            {data.category === 'database-infra' ? 'Database & Data Infra' : 'BI & Analytics'}
+          </span>
+          <span class="text-slate-300 dark:text-slate-700">•</span>
+          <span class="text-slate-500 dark:text-slate-400">
+            <span data-lang-id>{data.period}</span>
+            <span data-lang-en class="hidden">{data.periodEn ?? data.period}</span>
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+          <span data-lang-id>{data.title}</span>
+          <span data-lang-en class="hidden">{data.titleEn}</span>
+        </h1>
+
+        <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <span data-lang-id>{data.summary}</span>
+          <span data-lang-en class="hidden">{data.summaryEn}</span>
+        </p>
+
+        {data.externalUrl && (
+          <div class="pt-2">
+            <a
+              href={data.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-light text-white text-sm font-semibold shadow-sm transition-colors"
+            >
+              <span>{data.externalLabel ?? 'Open External Link'}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
+      </header>
+
+      <!-- Cover Image (if provided) -->
+      {data.image && (
+        <div class="mt-8 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-slate-100 dark:bg-slate-900">
+          <img
+            src={data.image}
+            alt={data.title}
+            class="w-full h-auto object-cover"
+          />
+        </div>
+      )}
+
+      <!-- Tech Stack -->
+      <div class="mt-8 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1" data-i18n="detail.stack">
+          Teknologi Terkait
+        </span>
+        {data.techStack.map((tech) => (
+          <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <!-- Highlights Box -->
+      {data.highlights.length > 0 && (
+        <div class="mt-8 rounded-2xl border border-brand/25 dark:border-brand-accent/30 bg-blue-50/60 dark:bg-slate-900/80 p-5 sm:p-6">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-brand dark:text-brand-accent mb-3" data-i18n="detail.highlights">
+            Poin Utama
+          </h2>
+          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 list-disc pl-5 leading-relaxed">
+            {data.highlights.map((item, idx) => (
+              <li>
+                <span data-lang-id>{item}</span>
+                <span data-lang-en class="hidden">{data.highlightsEn[idx] ?? item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <!-- Markdown Body -->
+      <div class="mt-10 prose-content">
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>
