@@ -268,8 +268,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
         iconLight: '/assets/icons/database-svgrepo-com.svg',
         iconDark: '/assets/icons/database-1-svgrepo-com.svg',
       },
-      { name: 'Relational Data Modeling', monogram: 'ERD' },
-      { name: 'Data Governance & QA', monogram: 'DQA' },
       {
         name: 'DBeaver',
         iconLight: 'https://cdn.simpleicons.org/dbeaver',
