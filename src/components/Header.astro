@@ -9,9 +9,10 @@ const { minimalHeader = false } = Astro.props;
 ---
 
 <header class="site-header" id="site-header">
-  <a href="/" class="site-logo" id="site-logo">
-    {SITE.brand}
-  </a>
+  <div class="site-header__inner">
+    <a href="/" class="site-logo" id="site-logo">
+      {SITE.brand}
+    </a>
 
   {minimalHeader ? (
     <nav id="nav-minimal" class="site-nav nav-minimal flex items-center gap-3" aria-label="Pengaturan">
@@ -109,4 +110,5 @@ const { minimalHeader = false } = Astro.props;
       </nav>
     </>
   )}
+  </div>
 </header>

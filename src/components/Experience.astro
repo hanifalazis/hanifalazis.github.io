@@ -2,7 +2,7 @@
 import { CORE_EXPERIENCE, EARLIER_EXPERIENCE } from '../data/profile';
 ---
 
-<section id="experience" class="reveal py-14 sm:py-20 px-5 sm:px-[7%] max-w-[1100px] mx-auto scroll-mt-20">
+<section id="experience" class="reveal py-14 sm:py-20 px-5 sm:px-6 lg:px-8 max-w-6xl mx-auto scroll-mt-20">
   <h2 class="section-heading" data-i18n="exp.title">Pengalaman Kerja</h2>
 
   <!-- Core Engineering Roles Timeline -->
@@ -110,42 +110,47 @@ import { CORE_EXPERIENCE, EARLIER_EXPERIENCE } from '../data/profile';
         </div>
       </article>
     ))}
-  </div>
+    <!-- Collapsible Earlier Roles (2021-2024) -->
+    <div class="relative">
+      <span
+        class="absolute -left-[32px] sm:-left-[44px] top-6 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-100 dark:ring-slate-950"
+        aria-hidden="true"
+      ></span>
+      <details class="group rounded-2xl border border-brand/20 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 overflow-hidden shadow-sm">
+        <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer select-none hover:bg-blue-50/50 dark:hover:bg-slate-800/50 transition-colors list-none">
+          <div>
+            <p class="text-sm font-semibold text-slate-900 dark:text-white" data-i18n="exp.earlierToggle">
+              Pengalaman Awal Operasional &amp; Bisnis (2021 – 2024)
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="exp.earlierHint">
+              4 peran lintas operasional, keuangan, kewirausahaan, dan pemasaran digital sebelum fokus penuh di bidang data &amp; database.
+            </p>
+          </div>
+          <svg class="w-5 h-5 shrink-0 text-slate-400 group-open:rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </summary>
 
-  <!-- Collapsible Earlier Roles (2021-2024) -->
-  <details class="mt-10 group rounded-2xl border border-brand/20 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 overflow-hidden shadow-sm">
-    <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer select-none hover:bg-blue-50/50 dark:hover:bg-slate-800/50 transition-colors list-none">
-      <div>
-        <p class="text-sm font-semibold text-slate-900 dark:text-white" data-i18n="exp.earlierToggle">
-          Pengalaman Awal Operasional &amp; Bisnis (2021 – 2024)
-        </p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="exp.earlierHint">
-          4 peran lintas operasional, keuangan, kewirausahaan, dan pemasaran digital sebelum fokus penuh di bidang data &amp; database.
-        </p>
-      </div>
-      <svg class="w-5 h-5 shrink-0 text-slate-400 group-open:rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m6 9 6 6 6-6"></path>
-      </svg>
-    </summary>
-
-    <div class="px-6 pb-6 pt-3 grid sm:grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800">
-      {EARLIER_EXPERIENCE.map((item) => (
-        <article class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 p-4">
-          <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
-            <span data-lang-id>{item.period.id}</span>
-            <span data-lang-en class="hidden">{item.period.en}</span>
-          </p>
-          <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">
-            <span data-lang-id>{item.role.id}</span>
-            <span data-lang-en class="hidden">{item.role.en}</span>
-          </h4>
-          <p class="text-xs font-medium text-brand dark:text-brand-accent">{item.company}</p>
-          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-            <span data-lang-id>{item.bullets?.id[0]}</span>
-            <span data-lang-en class="hidden">{item.bullets?.en[0]}</span>
-          </p>
-        </article>
-      ))}
+        <div class="px-6 pb-6 pt-3 grid sm:grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800">
+          {EARLIER_EXPERIENCE.map((item) => (
+            <article class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 p-4">
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                <span data-lang-id>{item.period.id}</span>
+                <span data-lang-en class="hidden">{item.period.en}</span>
+              </p>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">
+                <span data-lang-id>{item.role.id}</span>
+                <span data-lang-en class="hidden">{item.role.en}</span>
+              </h4>
+              <p class="text-xs font-medium text-brand dark:text-brand-accent">{item.company}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                <span data-lang-id>{item.bullets?.id[0]}</span>
+                <span data-lang-en class="hidden">{item.bullets?.en[0]}</span>
+              </p>
+            </article>
+          ))}
+        </div>
+      </details>
     </div>
-  </details>
+  </div>
 </section>
